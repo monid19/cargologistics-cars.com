@@ -16,11 +16,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install dependencies
-        run: |
-          pip3 install requests playwright
-          python3 -m playwright install chromium
+        run: pip3 install requests
 
       - name: Run Korea update script
+        env:
+          LMN_API_KEY: ${{ secrets.LMN_API_KEY }}
         run: python3 scripts/update_cars.py
 
       - name: Run China update script
