@@ -95,31 +95,45 @@ def fetch_listings() -> list:
     return all_items
 
 
+FUEL_MAP = {
+    "gasoline":        "Бензин",
+    "diesel":          "Дизел",
+    "hybrid":          "Хибрид (бензин)",
+    "hybrid_diesel":   "Хибрид (дизел)",
+    "electric":        "Електрически",
+    "lpg":             "Газ (LPG)",
+    "hydrogen":        "Водород",
+}
+
+
 def build_car_entry(item: dict, idx: int, usd_per_eur: float) -> dict | None:
     price_usd = (item.get("pricing") or {}).get("listing_price")
     if not price_usd:
         return None
 
-    make  = item.get("make", "")
-    model = item.get("model", "")
-    year  = str(item.get("year", ""))
-
-    model_str = f"{model} ({year})" if year else model
+    make       = item.get("make", "")
+    model      = item.get("model", "")
+    year       = item.get("year") or ""
+    mileage_km = item.get("mileage_km") or 0
+    fuel_raw   = (item.get("fuel") or "").lower()
+    fuel       = FUEL_MAP.get(fuel_raw, fuel_raw.capitalize() if fuel_raw else "")
 
     # LMN dealer IDs are formatted as "encar_<numeric>"
     lmn_id    = item.get("id", "")
-    encar_url = (
-        f"https://fem.encar.com/cars/detail/{lmn_id[6:]}"
-        if lmn_id.startswith("encar_") else ""
-    )
+    car_id    = lmn_id[6:] if lmn_id.startswith("encar_") else lmn_id
+    encar_url = f"https://fem.encar.com/cars/detail/{car_id}" if car_id else ""
 
     return {
-        "id":       idx,
-        "brand":    make,
-        "model":    model_str,
-        "price":    format_price(calc_turnkey(price_usd, usd_per_eur)),
-        "image":    item.get("thumbnail_url", ""),
-        "encarUrl": encar_url,
+        "id":         car_id or str(idx),
+        "brand":      make,
+        "model":      model,
+        "year":       year,
+        "mileage_km": mileage_km,
+        "fuel":       fuel,
+        "price":      format_price(calc_turnkey(price_usd, usd_per_eur)),
+        "price_eur":  calc_turnkey(price_usd, usd_per_eur),
+        "image":      item.get("thumbnail_url", ""),
+        "encarUrl":   encar_url,
     }
 
 
