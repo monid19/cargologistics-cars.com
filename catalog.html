@@ -13,10 +13,9 @@
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
     <a class="nav-logo" href="/"><img src="Logo-3.png" alt="Cargo Logistics"></a>
-    <button class="nav-toggle" aria-label="Меню" data-i18n-aria="nav.menu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" aria-label="Меню"><span></span><span></span><span></span></button>
     <ul class="nav-links">
       <li><a href="/catalog" class="active" data-i18n="nav.catalog">Каталог</a></li>
       <li><a href="/calculator" data-i18n="nav.calculator">Калкулатор</a></li>
@@ -26,102 +25,140 @@
     </ul>
   </nav>
 
-  <!-- CATALOG / DETAIL VIEW -->
   <main class="catalog-main">
 
-    <!-- CATALOG LIST VIEW -->
+    <!-- ── CATALOG LIST VIEW ─────────────────────────────────────────── -->
     <div id="catalog-view">
       <div class="catalog-header">
-        <div class="section-tag" data-i18n="catalog.tag">Корея</div>
-        <h1 data-i18n="catalog.title">Каталог автомобили</h1>
-        <p data-i18n="catalog.desc">Намерете вашия автомобил. Всички цени са крайни до България — с митото, ДДС и транспорта.</p>
+        <div class="section-tag">Корея</div>
+        <h1>Каталог автомобили</h1>
+        <p>Намерете вашия автомобил. Всички цени са крайни до България — с митото, ДДС и транспорта.</p>
       </div>
 
-      <!-- FILTERS -->
+      <!-- Filters -->
       <div class="catalog-filters">
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.brand">Марка</label>
-          <select id="f-brand">
-            <option value="" data-i18n="catalog.filter.all">Всички</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.fuel">Гориво</label>
-          <select id="f-fuel">
-            <option value="" data-i18n="catalog.filter.all">Всички</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.year_from">Година от</label>
-          <select id="f-year-from">
-            <option value="" data-i18n="catalog.filter.any">Без значение</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.year_to">Година до</label>
-          <select id="f-year-to">
-            <option value="" data-i18n="catalog.filter.any">Без значение</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.max_price">Макс. цена (€)</label>
-          <input type="number" id="f-price" placeholder="напр. 15000" min="0" step="500">
-        </div>
-        <div class="filter-group">
-          <label data-i18n="catalog.filter.max_mileage">Макс. пробег (км)</label>
-          <input type="number" id="f-mileage" placeholder="напр. 100000" min="0" step="5000">
+        <div class="filters-row">
+          <div class="filter-group">
+            <label>Марка</label>
+            <select id="f-brand"><option value="">Всички марки</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Модел</label>
+            <select id="f-model" disabled><option value="">Изберете марка</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Гориво</label>
+            <select id="f-fuel">
+              <option value="">Всички</option>
+              <option value="gasoline">Бензин</option>
+              <option value="diesel">Дизел</option>
+              <option value="hybrid">Хибрид (бензин)</option>
+              <option value="hybrid_diesel">Хибрид (дизел)</option>
+              <option value="electric">Електрически</option>
+              <option value="lpg">Газ (LPG)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Година от</label>
+            <select id="f-year-from">
+              <option value="">Без значение</option>
+              <option value="2015">2015</option><option value="2016">2016</option>
+              <option value="2017">2017</option><option value="2018">2018</option>
+              <option value="2019">2019</option><option value="2020">2020</option>
+              <option value="2021">2021</option><option value="2022">2022</option>
+              <option value="2023">2023</option><option value="2024">2024</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Година до</label>
+            <select id="f-year-to">
+              <option value="">Без значение</option>
+              <option value="2024">2024</option><option value="2023">2023</option>
+              <option value="2022">2022</option><option value="2021">2021</option>
+              <option value="2020">2020</option><option value="2019">2019</option>
+              <option value="2018">2018</option><option value="2017">2017</option>
+              <option value="2016">2016</option><option value="2015">2015</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Макс. цена до БГ (€)</label>
+            <input type="number" id="f-price" placeholder="напр. 17000" min="0" step="500">
+          </div>
+          <div class="filter-group">
+            <label>Макс. пробег (км)</label>
+            <input type="number" id="f-mileage" placeholder="напр. 100000" min="0" step="5000" value="150000">
+          </div>
+          <div class="filter-group">
+            <label>Подреждане</label>
+            <select id="f-sort">
+              <option value="price_asc">Цена ↑ (най-ниска)</option>
+              <option value="price_desc">Цена ↓ (най-висока)</option>
+              <option value="mileage_asc">Пробег ↑ (най-малък)</option>
+              <option value="year_desc">Година ↓ (най-нова)</option>
+            </select>
+          </div>
         </div>
         <div class="filter-actions">
-          <button class="btn-filter-search" id="btn-search" data-i18n="catalog.filter.search">Търси</button>
-          <button class="btn-filter-clear" id="btn-clear" data-i18n="catalog.filter.clear">Изчисти</button>
+          <button class="btn-filter-search" id="btn-search">🔍 Търси</button>
+          <button class="btn-filter-clear" id="btn-clear">Изчисти</button>
         </div>
       </div>
 
-      <!-- RESULTS -->
+      <!-- Results -->
       <div class="catalog-results">
         <div class="catalog-count" id="catalog-count"></div>
         <div class="catalog-grid" id="catalog-grid">
-          <div class="catalog-loading" data-i18n="catalog.loading">Зарежда се...</div>
+          <div class="catalog-loading">Зарежда се...</div>
+        </div>
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none">
+          <button class="btn-load-more" id="btn-load-more">Зареди още</button>
         </div>
       </div>
     </div>
 
-    <!-- DETAIL VIEW -->
+    <!-- ── DETAIL VIEW ───────────────────────────────────────────────── -->
     <div id="detail-view" style="display:none">
       <button class="detail-back" id="btn-back">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        <span data-i18n="catalog.back">Обратно към каталога</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Обратно към каталога
       </button>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-photo-wrap">
             <img id="detail-photo" src="" alt="">
+            <div class="detail-photo-badge" id="detail-badge"></div>
           </div>
+          <a href="" id="detail-encar-link" class="btn-encar" target="_blank" rel="noopener">
+            Виж оригиналната обява в Encar →
+          </a>
         </div>
 
         <div class="detail-right">
           <div class="detail-brand" id="detail-brand"></div>
           <h2 class="detail-model" id="detail-model"></h2>
-          <div class="detail-price-wrap">
-            <div class="detail-price-label" data-i18n="catalog.detail.price_label">Крайна цена до България</div>
+
+          <!-- Specs pills -->
+          <div class="detail-specs-row" id="detail-specs-row"></div>
+
+          <!-- Price breakdown -->
+          <div class="detail-price-box">
+            <div class="detail-price-box-title">Крайна цена до България</div>
             <div class="detail-price" id="detail-price"></div>
-            <div class="detail-price-note" data-i18n="catalog.detail.price_note">вкл. транспорт, мито и ДДС</div>
+            <div class="detail-price-breakdown" id="detail-breakdown"></div>
           </div>
 
-          <div class="detail-specs" id="detail-specs"></div>
-
+          <!-- CTAs -->
           <div class="detail-actions">
-            <a href="/#contact" class="btn-lime detail-cta" data-i18n="catalog.detail.cta">Запитване за тази кола →</a>
-            <a href="" id="detail-encar-link" class="btn-encar" target="_blank" rel="noopener" data-i18n="catalog.detail.encar">Виж в Encar →</a>
+            <a href="/#contact" class="btn-lime detail-cta">Запитване за тази кола →</a>
           </div>
+          <p class="detail-disclaimer">* Ориентировъчна крайна цена. Включва транспорт Корея→Варна, мито (10%), ДДС (20%) и агентска такса. Точната цена зависи от актуалния валутен курс и конкретния автомобил.</p>
         </div>
       </div>
     </div>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-logo"><img src="Logo-2.png" alt="Cargo Logistics"></div>
     <ul class="footer-links">
@@ -136,7 +173,11 @@
   </footer>
 
 <script>
-// Mobile nav toggle
+// ── CONFIG — replace with your Cloudflare Worker URL after deployment ─────────
+const WORKER_URL = 'https://YOUR-WORKER.workers.dev';
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Mobile nav
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks  = document.querySelector('.nav-links');
 if (navToggle && navLinks) {
@@ -144,142 +185,224 @@ if (navToggle && navLinks) {
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 }
 
-let ALL_CARS = [];
+// ── State ─────────────────────────────────────────────────────────────────────
+let makesData    = [];   // [{ make, models }]
+let nextCursor   = null;
+let currentCars  = [];
+let isLoading    = false;
+let carCache     = {};   // id → car object (for detail view)
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function fmtPrice(eur) {
+  return eur.toLocaleString('bg-BG') + ' €';
+}
+
 function fmtMileage(km) {
   if (!km) return '—';
   return km.toLocaleString('bg-BG') + ' км';
 }
 
-function specRow(icon, label, value) {
-  if (!value) return '';
-  return `<div class="spec-row">
-    <span class="spec-icon">${icon}</span>
-    <span class="spec-label">${label}</span>
-    <span class="spec-value">${value}</span>
-  </div>`;
+function specPill(icon, text) {
+  if (!text) return '';
+  return `<span class="spec-pill">${icon} ${text}</span>`;
 }
 
-// ── Car Card ──────────────────────────────────────────────────────────────────
+// ── Build car card ────────────────────────────────────────────────────────────
 function buildCard(car) {
-  const imgSrc = car.image || 'car-placeholder.jpg';
-  const year   = car.year  || '';
-  const fuel   = car.fuel  || '';
-  const km     = car.mileage_km ? fmtMileage(car.mileage_km) : '';
-
-  return `<div class="car-card" data-id="${car.id}" tabindex="0" role="button" aria-label="${car.brand} ${car.model}">
-    <div class="car-card-photo" style="background-image:url('${imgSrc}')"></div>
-    <div class="car-card-body">
-      <div class="car-card-brand">${car.brand}</div>
-      <div class="car-card-model">${car.model}${year ? ' ' + year : ''}</div>
-      <div class="car-card-meta">
-        ${fuel ? `<span class="car-tag">${fuel}</span>` : ''}
-        ${km   ? `<span class="car-tag">${km}</span>`   : ''}
+  const imgBg = car.image ? `background-image:url('${car.image}')` : '';
+  return `
+    <div class="car-card" data-id="${car.id}" tabindex="0" role="button">
+      <div class="car-card-photo" style="${imgBg}">
+        ${car.year ? `<span class="card-year-badge">${car.year}</span>` : ''}
       </div>
-      <div class="car-card-price">${car.price}</div>
-    </div>
-  </div>`;
+      <div class="car-card-body">
+        <div class="car-card-brand">${car.brand}</div>
+        <div class="car-card-model">${car.model}</div>
+        <div class="car-card-meta">
+          ${car.fuel       ? `<span class="car-tag">${car.fuel}</span>`             : ''}
+          ${car.mileage_km ? `<span class="car-tag">${fmtMileage(car.mileage_km)}</span>` : ''}
+        </div>
+        <div class="car-card-price">${fmtPrice(car.price_eur)}</div>
+      </div>
+    </div>`;
 }
 
-// ── Render Grid ───────────────────────────────────────────────────────────────
-function renderGrid(cars) {
-  const grid  = document.getElementById('catalog-grid');
-  const count = document.getElementById('catalog-count');
-  if (!cars.length) {
-    grid.innerHTML  = '<p class="catalog-empty">Няма намерени автомобили.</p>';
-    count.textContent = '';
+// ── Render results ────────────────────────────────────────────────────────────
+function renderCars(cars, append = false) {
+  const grid = document.getElementById('catalog-grid');
+  if (!append) {
+    grid.innerHTML = '';
+    currentCars = [];
+  }
+  if (!cars.length && !append) {
+    grid.innerHTML = '<p class="catalog-empty">Няма намерени автомобили. Опитайте с различни критерии.</p>';
     return;
   }
-  grid.innerHTML    = cars.map(buildCard).join('');
-  count.textContent = `${cars.length} автомобила`;
-  grid.querySelectorAll('.car-card').forEach(card => {
-    card.addEventListener('click',   () => openDetail(card.dataset.id));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openDetail(card.dataset.id); });
+  currentCars = [...currentCars, ...cars];
+  cars.forEach(car => {
+    carCache[car.id] = car;
+    const div = document.createElement('div');
+    div.innerHTML = buildCard(car);
+    const card = div.firstElementChild;
+    card.addEventListener('click',   () => openDetail(car.id));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') openDetail(car.id); });
+    grid.appendChild(card);
   });
 }
 
-// ── Filters ───────────────────────────────────────────────────────────────────
-function populateFilters(cars) {
-  const brands = [...new Set(cars.map(c => c.brand).filter(Boolean))].sort();
-  const fuels  = [...new Set(cars.map(c => c.fuel).filter(Boolean))].sort();
-  const years  = [...new Set(cars.map(c => c.year).filter(Boolean))].sort();
+function setCount(total) {
+  const el = document.getElementById('catalog-count');
+  el.textContent = total ? `${total} автомобила` : '';
+}
 
-  const sel = (id, vals) => {
-    const el = document.getElementById(id);
-    vals.forEach(v => {
+// ── API calls ─────────────────────────────────────────────────────────────────
+async function loadMakes() {
+  try {
+    const res  = await fetch(`${WORKER_URL}/makes`);
+    const data = await res.json();
+    makesData  = data.makes || [];
+    const sel  = document.getElementById('f-brand');
+    makesData.forEach(({ make }) => {
       const opt = document.createElement('option');
-      opt.value = opt.textContent = v;
-      el.appendChild(opt);
+      opt.value = opt.textContent = make;
+      sel.appendChild(opt);
     });
-  };
-  sel('f-brand',     brands);
-  sel('f-fuel',      fuels);
-  sel('f-year-from', years);
-  sel('f-year-to',   [...years].reverse());
+  } catch (e) {
+    console.error('Failed to load makes', e);
+  }
 }
 
-function applyFilters() {
-  const brand    = document.getElementById('f-brand').value;
-  const fuel     = document.getElementById('f-fuel').value;
-  const yearFrom = parseInt(document.getElementById('f-year-from').value) || 0;
-  const yearTo   = parseInt(document.getElementById('f-year-to').value)   || 9999;
-  const maxPrice = parseInt(document.getElementById('f-price').value)     || 0;
-  const maxKm    = parseInt(document.getElementById('f-mileage').value)   || 0;
+function getSearchParams(cursor = null) {
+  const p = new URLSearchParams();
+  const brand   = document.getElementById('f-brand').value;
+  const model   = document.getElementById('f-model').value;
+  const fuel    = document.getElementById('f-fuel').value;
+  const yearFrom = document.getElementById('f-year-from').value;
+  const yearTo   = document.getElementById('f-year-to').value;
+  const price    = document.getElementById('f-price').value;
+  const mileage  = document.getElementById('f-mileage').value;
+  const sort     = document.getElementById('f-sort').value;
 
-  const filtered = ALL_CARS.filter(c => {
-    if (brand    && c.brand !== brand)              return false;
-    if (fuel     && c.fuel  !== fuel)               return false;
-    if (yearFrom && (c.year || 0) < yearFrom)       return false;
-    if (yearTo < 9999 && (c.year || 0) > yearTo)   return false;
-    if (maxPrice && (c.price_eur || 0) > maxPrice)  return false;
-    if (maxKm    && (c.mileage_km || 0) > maxKm)   return false;
-    return true;
-  });
-  renderGrid(filtered);
+  if (brand)   p.set('make',           brand);
+  if (model)   p.set('model',          model);
+  if (fuel)    p.set('fuel',           fuel);
+  if (yearFrom) p.set('year_min',      yearFrom);
+  if (yearTo)   p.set('year_max',      yearTo);
+  if (price)    p.set('price_max_eur', price);
+  if (mileage)  p.set('mileage_max_km', mileage);
+  if (sort)     p.set('sort',          sort);
+  if (cursor)   p.set('cursor',        cursor);
+
+  return p;
 }
 
-function clearFilters() {
-  ['f-brand','f-fuel','f-year-from','f-year-to'].forEach(id => document.getElementById(id).value = '');
-  ['f-price','f-mileage'].forEach(id => document.getElementById(id).value = '');
-  renderGrid(ALL_CARS);
+async function doSearch(append = false) {
+  if (isLoading) return;
+  isLoading = true;
+  document.getElementById('btn-search').textContent = 'Зарежда...';
+
+  const grid = document.getElementById('catalog-grid');
+  if (!append) grid.innerHTML = '<div class="catalog-loading">Зарежда се...</div>';
+
+  try {
+    const p   = getSearchParams(append ? nextCursor : null);
+    const res = await fetch(`${WORKER_URL}/search?${p}`);
+    const data = await res.json();
+
+    nextCursor = data.next_cursor || null;
+    document.getElementById('load-more-wrap').style.display = nextCursor ? '' : 'none';
+
+    renderCars(data.cars || [], append);
+    setCount(currentCars.length + (nextCursor ? '+' : ''));
+  } catch (e) {
+    if (!append) grid.innerHTML = '<p class="catalog-empty">Грешка при свързване. Проверете интернет връзката.</p>';
+    console.error(e);
+  } finally {
+    isLoading = false;
+    document.getElementById('btn-search').textContent = '🔍 Търси';
+  }
 }
 
-// ── Detail View ───────────────────────────────────────────────────────────────
+// ── Filter interactivity ──────────────────────────────────────────────────────
+document.getElementById('f-brand').addEventListener('change', function () {
+  const modelSel = document.getElementById('f-model');
+  modelSel.innerHTML = '<option value="">Всички модели</option>';
+  const entry = makesData.find(m => m.make === this.value);
+  if (entry) {
+    entry.models.forEach(model => {
+      const opt = document.createElement('option');
+      opt.value = opt.textContent = model;
+      modelSel.appendChild(opt);
+    });
+    modelSel.disabled = false;
+  } else {
+    modelSel.innerHTML = '<option value="">Изберете марка</option>';
+    modelSel.disabled = true;
+  }
+});
+
+document.getElementById('btn-search').addEventListener('click', () => {
+  nextCursor = null;
+  doSearch(false);
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  ['f-brand','f-fuel','f-year-from','f-year-to','f-sort'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-price').value   = '';
+  document.getElementById('f-mileage').value = '150000';
+  const modelSel = document.getElementById('f-model');
+  modelSel.innerHTML = '<option value="">Изберете марка</option>';
+  modelSel.disabled = true;
+  nextCursor = null;
+  doSearch(false);
+});
+
+document.getElementById('btn-load-more').addEventListener('click', () => doSearch(true));
+
+// ── Detail view ───────────────────────────────────────────────────────────────
+function formatBreakdown(car) {
+  if (!car.car_eur) return '';
+  const carEur    = car.car_eur;
+  const logistics = 1892;    // 1450 transport + 262.5 loading + 30 insurance + 150 port ≈ 1892
+  const taxBase   = carEur + logistics;
+  const duty      = Math.round(taxBase * 0.10);
+  const vat       = Math.round(taxBase * 1.10 * 0.20);
+  const commission = 650;
+
+  return `
+    <div class="breakdown-row"><span>Цена на колата (в EUR)</span><span>~${fmtPrice(carEur)}</span></div>
+    <div class="breakdown-row"><span>Транспорт Корея→Варна</span><span>~1 450 €</span></div>
+    <div class="breakdown-row"><span>Товарене, пристанище, застраховка</span><span>~442 €</span></div>
+    <div class="breakdown-row"><span>Мито (10%)</span><span>~${fmtPrice(duty)}</span></div>
+    <div class="breakdown-row"><span>ДДС (20%)</span><span>~${fmtPrice(vat)}</span></div>
+    <div class="breakdown-row"><span>Агентска такса</span><span>~${fmtPrice(commission)}</span></div>
+    <div class="breakdown-row total"><span>Крайна цена</span><span>${fmtPrice(car.price_eur)}</span></div>`;
+}
+
 function openDetail(carId) {
-  const car = ALL_CARS.find(c => String(c.id) === String(carId));
+  const car = carCache[carId];
   if (!car) return;
 
   document.getElementById('detail-brand').textContent = car.brand;
-  document.getElementById('detail-model').textContent = car.model + (car.year ? ' ' + car.year : '');
-  document.getElementById('detail-price').textContent = car.price;
+  document.getElementById('detail-model').textContent = `${car.model}${car.year ? ' ' + car.year : ''}`;
+  document.getElementById('detail-price').textContent = fmtPrice(car.price_eur);
   document.getElementById('detail-photo').src         = car.image || '';
   document.getElementById('detail-photo').alt         = `${car.brand} ${car.model}`;
+  document.getElementById('detail-badge').textContent  = car.year || '';
 
   const encarLink = document.getElementById('detail-encar-link');
-  if (car.encarUrl) {
-    encarLink.href  = car.encarUrl;
-    encarLink.style.display = '';
-  } else {
-    encarLink.style.display = 'none';
-  }
+  encarLink.href          = car.encarUrl || '#';
+  encarLink.style.display = car.encarUrl ? '' : 'none';
 
-  const lang = window.i18n ? window.i18n.lang() : 'bg';
-  const labels = {
-    year:    lang === 'bg' ? 'Година'  : 'Year',
-    fuel:    lang === 'bg' ? 'Гориво'  : 'Fuel',
-    mileage: lang === 'bg' ? 'Пробег'  : 'Mileage',
-  };
-
-  document.getElementById('detail-specs').innerHTML = [
-    specRow('📅', labels.year,    car.year || ''),
-    specRow('⛽', labels.fuel,    car.fuel || ''),
-    specRow('🛣', labels.mileage, fmtMileage(car.mileage_km)),
+  document.getElementById('detail-specs-row').innerHTML = [
+    specPill('📅', car.year),
+    specPill('⛽', car.fuel),
+    specPill('🛣', fmtMileage(car.mileage_km)),
   ].join('');
 
-  // Update URL without navigation
-  history.pushState({ carId }, '', `/catalog?id=${carId}`);
+  document.getElementById('detail-breakdown').innerHTML = formatBreakdown(car);
 
+  history.pushState({ carId }, '', `/catalog?id=${carId}`);
   document.getElementById('catalog-view').style.display = 'none';
   document.getElementById('detail-view').style.display  = '';
   window.scrollTo(0, 0);
@@ -292,40 +415,21 @@ function showCatalog() {
   window.scrollTo(0, 0);
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
-document.getElementById('btn-back').addEventListener('click',  showCatalog);
-document.getElementById('btn-search').addEventListener('click', applyFilters);
-document.getElementById('btn-clear').addEventListener('click',  clearFilters);
+document.getElementById('btn-back').addEventListener('click', showCatalog);
 
-window.addEventListener('popstate', e => {
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id');
-  if (id) {
-    openDetail(id);
-  } else {
-    showCatalog();
-  }
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(location.search).get('id');
+  if (id && carCache[id]) openDetail(id);
+  else showCatalog();
 });
 
-fetch('/cars.json')
-  .then(r => r.json())
-  .then(data => {
-    ALL_CARS = data;
-    populateFilters(ALL_CARS);
-
-    // Check if URL has ?id= on load
-    const params = new URLSearchParams(location.search);
-    const id = params.get('id');
-    if (id) {
-      renderGrid(ALL_CARS);
-      openDetail(id);
-    } else {
-      renderGrid(ALL_CARS);
-    }
-  })
-  .catch(() => {
-    document.getElementById('catalog-grid').innerHTML = '<p class="catalog-empty">Грешка при зареждане на каталога.</p>';
-  });
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async () => {
+  await loadMakes();
+  const id = new URLSearchParams(location.search).get('id');
+  await doSearch(false);
+  if (id && carCache[id]) openDetail(id);
+})();
 </script>
 </body>
 </html>
