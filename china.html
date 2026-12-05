@@ -182,15 +182,6 @@ a:hover { color: #2f6b3f; }
   </div>
 </section>
 
-<!-- LISTINGS -->
-<section class="listings-section">
-  <div class="listings-inner">
-    <h2>Примерни обяви от Китай</h2>
-    <div class="listings-grid" id="cn-grid"></div>
-    <p style="margin: 24px 0 0;"><a href="https://www.autocango.com" target="_blank" rel="noopener" style="font-weight:600;">Виж повече в Autocango.com →</a></p>
-  </div>
-</section>
-
 <!-- HOW IT WORKS -->
 <section class="how-cn">
   <div class="how-cn-inner">
@@ -295,29 +286,6 @@ if (navToggle && navLinksEl) {
   navToggle.addEventListener('click', () => navLinksEl.classList.toggle('open'));
   navLinksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinksEl.classList.remove('open')));
 }
-
-// Load China cars
-async function loadChinaCars() {
-  const grid = document.getElementById('cn-grid');
-  try {
-    const res = await fetch('china-cars.json');
-    const cars = await res.json();
-    grid.innerHTML = cars.slice(0, 8).map(car => `
-      <article class="listing-card">
-        <div class="listing-card-photo" ${car.image ? `style="background-image:url('${car.image}')"` : ''}></div>
-        <div class="listing-card-body">
-          <h3>${car.brand} ${car.model}</h3>
-          <div class="listing-card-meta">${car.year || ''} · Autocango</div>
-          <div class="listing-card-price">${car.price}</div>
-          <a href="${car.sourceUrl || '#'}" target="_blank" rel="noopener" class="listing-card-link">Виж обявата →</a>
-        </div>
-      </article>
-    `).join('');
-  } catch {
-    grid.innerHTML = '<p style="color:#4d5751">Грешка при зареждане.</p>';
-  }
-}
-loadChinaCars();
 
 // Contact form
 const contactForm = document.getElementById('contact-form');
