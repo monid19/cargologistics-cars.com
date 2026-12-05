@@ -442,12 +442,28 @@ window.addEventListener('popstate', () => {
 (async () => {
   const id = new URLSearchParams(location.search).get('id');
 
-  // Load makes in background to populate dropdowns, pre-select Kia K5
+  // Load makes, then apply URL params from homepage search or fall back to Kia K5
   loadMakes().then(() => {
+    const qp = new URLSearchParams(location.search);
     const brandSel = document.getElementById('f-brand');
-    brandSel.value = 'Kia';
-    brandSel.dispatchEvent(new Event('change'));
-    document.getElementById('f-model').value = 'K5';
+    if (qp.get('brand')) {
+      brandSel.value = qp.get('brand');
+      brandSel.dispatchEvent(new Event('change'));
+      if (qp.get('model')) document.getElementById('f-model').value = qp.get('model');
+    } else {
+      brandSel.value = 'Kia';
+      brandSel.dispatchEvent(new Event('change'));
+      document.getElementById('f-model').value = 'K5';
+    }
+    if (qp.get('fuel'))          document.getElementById('f-fuel').value      = qp.get('fuel');
+    if (qp.get('year_min'))      document.getElementById('f-year-from').value = qp.get('year_min');
+    if (qp.get('year_max'))      document.getElementById('f-year-to').value   = qp.get('year_max');
+    if (qp.get('price_max_eur')) document.getElementById('f-price').value     = qp.get('price_max_eur');
+    if (qp.get('sort'))          document.getElementById('f-sort').value      = qp.get('sort');
+    // Auto-search if params came from homepage
+    if (qp.get('brand') || qp.get('model') || qp.get('fuel') || qp.get('year_min') || qp.get('price_max_eur')) {
+      doSearch(0);
+    }
   });
 
   // If opening a direct car link, search and show it
