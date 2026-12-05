@@ -55,13 +55,13 @@
   .nav-links a:hover { color: var(--green-brand); }
   .nav-links a.active { color: var(--green-brand); }
 
-  .nav-beta {
-    font-size: 0.58rem;
+  .nav-links a[href="/catalog"]::after {
+    content: 'BETA';
+    font-size: 0.55rem;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #aaa;
-    margin-left: 0.3rem;
+    margin-left: 0.35rem;
     vertical-align: middle;
     position: relative;
     top: -1px;
