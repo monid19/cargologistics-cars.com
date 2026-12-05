@@ -353,7 +353,7 @@
 }
 .detail-price {
   font-size: 2.2rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--lime);
   margin-bottom: 1.2rem;
   line-height: 1;
