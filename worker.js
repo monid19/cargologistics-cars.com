@@ -90,10 +90,11 @@ function json(data, status = 200) {
 
 // ── Handlers ──────────────────────────────────────────────────────────────────
 async function handleMakes(env) {
-  const res = await fetch(
-    `${LMN_BASE}/v1/vehicles?source=dealer&limit=200&sort=price_asc&year_min=2015`,
-    { headers: { 'x-api-key': env.LMN_API_KEY } }
-  );
+  const [res] = await Promise.all([
+    fetch(`${LMN_BASE}/v1/vehicles?source=dealer&limit=200&sort=price_asc&year_min=2015`,
+      { headers: { 'x-api-key': env.LMN_API_KEY } }),
+    getUsdPerEur(),
+  ]);
   const data = await res.json();
 
   const map = {};
@@ -111,8 +112,6 @@ async function handleMakes(env) {
 }
 
 async function handleSearch(p, env) {
-  const usdPerEur = await getUsdPerEur();
-
   const lmnP = new URLSearchParams({
     source:         'dealer',
     limit:          p.get('limit') || '40',
@@ -126,9 +125,10 @@ async function handleSearch(p, env) {
   if (p.get('fuel'))     lmnP.set('fuel',     p.get('fuel'));
   if (p.get('cursor'))   lmnP.set('cursor',   p.get('cursor'));
 
-  const res = await fetch(`${LMN_BASE}/v1/vehicles?${lmnP}`, {
-    headers: { 'x-api-key': env.LMN_API_KEY },
-  });
+  const [res, usdPerEur] = await Promise.all([
+    fetch(`${LMN_BASE}/v1/vehicles?${lmnP}`, { headers: { 'x-api-key': env.LMN_API_KEY } }),
+    getUsdPerEur(),
+  ]);
   const data = await res.json();
 
   const maxEur = parseInt(p.get('price_max_eur') || '999999');

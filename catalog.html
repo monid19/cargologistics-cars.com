@@ -425,9 +425,8 @@ window.addEventListener('popstate', () => {
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 (async () => {
-  await loadMakes();
   const id = new URLSearchParams(location.search).get('id');
-  await doSearch(false);
+  await Promise.all([loadMakes(), doSearch(false)]);
   if (id && carCache[id]) openDetail(id);
 })();
 </script>
