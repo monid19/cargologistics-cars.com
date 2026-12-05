@@ -131,25 +131,36 @@
   font-size: 1rem;
 }
 
-/* Load more */
-.load-more-wrap {
-  text-align: center;
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
   margin-top: 2.5rem;
 }
-.btn-load-more {
-  height: 48px;
-  padding: 0 2.5rem;
+.page-btn {
+  height: 42px;
+  padding: 0 1.4rem;
   background: #fff;
   color: var(--green-brand);
-  border: 2px solid var(--green-brand);
-  border-radius: 10px;
+  border: 1.5px solid var(--green-brand);
+  border-radius: 9px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
-.btn-load-more:hover { background: var(--green-brand); color: #fff; }
+.page-btn:hover:not(:disabled) { background: var(--green-brand); color: #fff; }
+.page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.page-indicator {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-light);
+  min-width: 80px;
+  text-align: center;
+}
 
 /* ── Car card ────────────────────────────────────────────────────────────── */
 .car-card {

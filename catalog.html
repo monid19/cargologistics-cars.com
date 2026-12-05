@@ -108,8 +108,10 @@
       <div class="catalog-results" id="catalog-results" style="display:none">
         <div class="catalog-count" id="catalog-count"></div>
         <div class="catalog-grid" id="catalog-grid"></div>
-        <div class="load-more-wrap" id="load-more-wrap" style="display:none">
-          <button class="btn-load-more" id="btn-load-more">Зареди още</button>
+        <div class="pagination" id="pagination" style="display:none">
+          <button class="page-btn" id="btn-prev">← Назад</button>
+          <span class="page-indicator" id="page-indicator"></span>
+          <button class="page-btn" id="btn-next">Напред →</button>
         </div>
       </div>
     </div>
@@ -184,11 +186,12 @@ if (navToggle && navLinks) {
 }
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let makesData    = [];   // [{ make, models }]
-let nextCursor   = null;
-let currentCars  = [];
+const PAGE_SIZE  = 12;
+let makesData    = [];
+let cursors      = [null];  // cursors[n] = cursor to fetch page n
+let currentPage  = 0;
 let isLoading    = false;
-let carCache     = {};   // id → car object (for detail view)
+let carCache     = {};
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function fmtPrice(eur) {
@@ -226,17 +229,13 @@ function buildCard(car) {
 }
 
 // ── Render results ────────────────────────────────────────────────────────────
-function renderCars(cars, append = false) {
+function renderCars(cars) {
   const grid = document.getElementById('catalog-grid');
-  if (!append) {
-    grid.innerHTML = '';
-    currentCars = [];
-  }
-  if (!cars.length && !append) {
+  grid.innerHTML = '';
+  if (!cars.length) {
     grid.innerHTML = '<p class="catalog-empty">Няма намерени автомобили. Опитайте с различни критерии.</p>';
     return;
   }
-  currentCars = [...currentCars, ...cars];
   cars.forEach(car => {
     carCache[car.id] = car;
     const div = document.createElement('div');
@@ -248,9 +247,16 @@ function renderCars(cars, append = false) {
   });
 }
 
-function setCount(total) {
-  const el = document.getElementById('catalog-count');
-  el.textContent = total ? `${total} автомобила` : '';
+function updatePagination(hasNext) {
+  const pagination = document.getElementById('pagination');
+  const prevBtn    = document.getElementById('btn-prev');
+  const nextBtn    = document.getElementById('btn-next');
+  const indicator  = document.getElementById('page-indicator');
+
+  pagination.style.display = (currentPage > 0 || hasNext) ? '' : 'none';
+  prevBtn.disabled  = currentPage === 0;
+  nextBtn.disabled  = !hasNext;
+  indicator.textContent = `Страница ${currentPage + 1}`;
 }
 
 // ── API calls ─────────────────────────────────────────────────────────────────
@@ -271,51 +277,55 @@ async function loadMakes() {
 }
 
 function getSearchParams(cursor = null) {
-  const p = new URLSearchParams();
-  const brand   = document.getElementById('f-brand').value;
-  const model   = document.getElementById('f-model').value;
-  const fuel    = document.getElementById('f-fuel').value;
+  const p = new URLSearchParams({ limit: PAGE_SIZE });
+  const brand    = document.getElementById('f-brand').value;
+  const model    = document.getElementById('f-model').value;
+  const fuel     = document.getElementById('f-fuel').value;
   const yearFrom = document.getElementById('f-year-from').value;
   const yearTo   = document.getElementById('f-year-to').value;
   const price    = document.getElementById('f-price').value;
   const mileage  = document.getElementById('f-mileage').value;
   const sort     = document.getElementById('f-sort').value;
 
-  if (brand)   p.set('make',           brand);
-  if (model)   p.set('model',          model);
-  if (fuel)    p.set('fuel',           fuel);
-  if (yearFrom) p.set('year_min',      yearFrom);
-  if (yearTo)   p.set('year_max',      yearTo);
-  if (price)    p.set('price_max_eur', price);
+  if (brand)    p.set('make',           brand);
+  if (model)    p.set('model',          model);
+  if (fuel)     p.set('fuel',           fuel);
+  if (yearFrom) p.set('year_min',       yearFrom);
+  if (yearTo)   p.set('year_max',       yearTo);
+  if (price)    p.set('price_max_eur',  price);
   if (mileage)  p.set('mileage_max_km', mileage);
-  if (sort)     p.set('sort',          sort);
-  if (cursor)   p.set('cursor',        cursor);
+  if (sort)     p.set('sort',           sort);
+  if (cursor)   p.set('cursor',         cursor);
 
   return p;
 }
 
-async function doSearch(append = false) {
+async function doSearch(pageIndex = 0) {
   if (isLoading) return;
   isLoading = true;
   document.getElementById('btn-search').textContent = 'Зарежда...';
 
   const resultsEl = document.getElementById('catalog-results');
-  const grid = document.getElementById('catalog-grid');
+  const grid      = document.getElementById('catalog-grid');
   resultsEl.style.display = '';
-  if (!append) grid.innerHTML = '<div class="catalog-loading">Зарежда се...</div>';
+  grid.innerHTML = '<div class="catalog-loading">Зарежда се...</div>';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   try {
-    const p   = getSearchParams(append ? nextCursor : null);
+    const p   = getSearchParams(cursors[pageIndex] || null);
     const res = await fetch(`${WORKER_URL}/search?${p}`);
     const data = await res.json();
 
-    nextCursor = data.next_cursor || null;
-    document.getElementById('load-more-wrap').style.display = nextCursor ? '' : 'none';
+    const nextCursor = data.next_cursor || null;
+    if (nextCursor && !cursors[pageIndex + 1]) {
+      cursors[pageIndex + 1] = nextCursor;
+    }
 
-    renderCars(data.cars || [], append);
-    setCount(currentCars.length + (nextCursor ? '+' : ''));
+    currentPage = pageIndex;
+    renderCars(data.cars || []);
+    updatePagination(!!nextCursor);
   } catch (e) {
-    if (!append) grid.innerHTML = '<p class="catalog-empty">Грешка при свързване. Проверете интернет връзката.</p>';
+    grid.innerHTML = '<p class="catalog-empty">Грешка при свързване. Проверете интернет връзката.</p>';
     console.error(e);
   } finally {
     isLoading = false;
@@ -342,8 +352,8 @@ document.getElementById('f-brand').addEventListener('change', function () {
 });
 
 document.getElementById('btn-search').addEventListener('click', () => {
-  nextCursor = null;
-  doSearch(false);
+  cursors = [null];
+  doSearch(0);
 });
 
 document.getElementById('btn-clear').addEventListener('click', () => {
@@ -353,11 +363,16 @@ document.getElementById('btn-clear').addEventListener('click', () => {
   const modelSel = document.getElementById('f-model');
   modelSel.innerHTML = '<option value="">Изберете марка</option>';
   modelSel.disabled = true;
-  nextCursor = null;
-  doSearch(false);
+  cursors = [null];
+  doSearch(0);
 });
 
-document.getElementById('btn-load-more').addEventListener('click', () => doSearch(true));
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (currentPage > 0) doSearch(currentPage - 1);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  doSearch(currentPage + 1);
+});
 
 // ── Detail view ───────────────────────────────────────────────────────────────
 function formatBreakdown(car) {
