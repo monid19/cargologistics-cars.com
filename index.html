@@ -60,8 +60,8 @@ a:hover { color: #2f6b3f; }
   justify-content: space-between;
   gap: 12px;
 }
-.nav-brand { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; color: #fff; }
-.nav-brand span { color: #9be63c; }
+.nav-brand { text-decoration: none; display: flex; align-items: center; }
+.nav-brand img { height: 36px; width: auto; display: block; }
 .nav-links-new {
   display: flex;
   flex-wrap: wrap;
@@ -701,10 +701,11 @@ a:hover { color: #2f6b3f; }
 <!-- NAV -->
 <nav class="site-nav">
   <div class="site-nav-inner">
-    <a href="/" class="nav-brand">Cargo Logistics <span>Cars</span></a>
+    <a href="/" class="nav-brand"><img src="Logo-3.png" alt="Cargo Logistics Cars"></a>
     <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
     <ul class="nav-links-new">
-      <li><a href="/catalog">Каталог</a></li>
+      <li><a href="/catalog">Корея</a></li>
+      <li><a href="/china">Китай</a></li>
       <li><a href="/calculator">Калкулатор</a></li>
       <li><a href="/about">За нас</a></li>
       <li><a href="/faq">Помощ</a></li>
