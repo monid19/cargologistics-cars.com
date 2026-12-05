@@ -89,26 +89,64 @@ function json(data, status = 200) {
 }
 
 // ── Handlers ──────────────────────────────────────────────────────────────────
-async function handleMakes(env) {
-  const [res] = await Promise.all([
-    fetch(`${LMN_BASE}/v1/vehicles?source=dealer&limit=200&sort=price_asc&year_min=2015`,
-      { headers: { 'x-api-key': env.LMN_API_KEY } }),
-    getUsdPerEur(),
-  ]);
-  const data = await res.json();
+const HARDCODED_MAKES = [
+  { make: 'Hyundai', models: [
+    'Avante', 'Sonata', 'Grandeur', 'Azera',
+    'Tucson', 'Santa Fe', 'Palisade', 'Venue', 'Kona', 'Nexo',
+    'IONIQ', 'IONIQ 5', 'IONIQ 6',
+    'i30', 'i40', 'Accent', 'Veloster',
+  ]},
+  { make: 'Kia', models: [
+    'K3', 'K5', 'K7', 'K8', 'K9',
+    'Sportage', 'Sorento', 'Mohave', 'Telluride',
+    'Stinger', 'EV6', 'EV9',
+    'Niro', 'Seltos', 'Carnival',
+  ]},
+  { make: 'Genesis', models: [
+    'G70', 'G80', 'G90',
+    'GV70', 'GV80', 'GV90',
+    'Electrified G80', 'Electrified GV70',
+  ]},
+  { make: 'KGM', models: [
+    'Torres', 'Torres EVX', 'Rexton', 'Tivoli', 'Korando', 'Musso',
+  ]},
+  { make: 'Renault Korea', models: [
+    'SM6', 'QM6', 'Arkana', 'XM3', 'Megane E-Tech',
+  ]},
+  { make: 'Chevrolet', models: [
+    'Trailblazer', 'Captiva', 'Equinox', 'Malibu', 'Spark', 'Colorado', 'Blazer EV',
+  ]},
+  { make: 'BMW', models: [
+    '3 Series', '5 Series', '7 Series',
+    'X3', 'X5', 'X6', 'X7',
+    'i4', 'i5', 'iX',
+  ]},
+  { make: 'Mercedes-Benz', models: [
+    'C-Class', 'E-Class', 'S-Class',
+    'GLC', 'GLE', 'GLS',
+    'EQE', 'EQS',
+  ]},
+  { make: 'Audi', models: [
+    'A4', 'A5', 'A6', 'A7', 'A8',
+    'Q5', 'Q7', 'Q8',
+    'e-tron',
+  ]},
+  { make: 'Volkswagen', models: [
+    'Golf', 'Passat', 'Tiguan', 'Touareg', 'ID.4', 'ID.6',
+  ]},
+  { make: 'Volvo', models: [
+    'XC40', 'XC60', 'XC90', 'S60', 'S90',
+  ]},
+  { make: 'Toyota', models: [
+    'Camry', 'RAV4', 'Prius', 'Highlander', 'Crown', 'bZ4X',
+  ]},
+  { make: 'Lexus', models: [
+    'ES', 'IS', 'LS', 'NX', 'RX', 'UX', 'RZ',
+  ]},
+];
 
-  const map = {};
-  for (const item of (data.data || [])) {
-    if (!item.make || EXCLUDE.has(item.model)) continue;
-    if (!map[item.make]) map[item.make] = new Set();
-    if (item.model) map[item.make].add(item.model);
-  }
-
-  const makes = Object.entries(map)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([make, models]) => ({ make, models: [...models].sort() }));
-
-  return json({ makes });
+async function handleMakes() {
+  return json({ makes: HARDCODED_MAKES });
 }
 
 async function handleSearch(p, env) {
@@ -176,7 +214,7 @@ export default {
     const url  = new URL(request.url);
     const path = url.pathname;
 
-    if (path === '/makes')  return handleMakes(env);
+    if (path === '/makes')  return handleMakes();
     if (path === '/search') return handleSearch(url.searchParams, env);
 
     const carMatch = path.match(/^\/car\/(.+)$/);
