@@ -103,6 +103,16 @@ a:hover { color: #2f6b3f; }
 }
 .nav-phone-btn:hover { background: #9be63c; color: #0c1a12; }
 
+/* Fix phone button text visibility — index.css nav link styles can override */
+.nav-phone-btn, .nav-phone-btn:visited { color: #0c1a12 !important; }
+.nav-phone-btn:hover { color: #0c1a12 !important; }
+
+/* Fix contact heading & service heading color — index.css sets h2 color */
+.contact-new-info h2, .contact-new-info h3 { color: #fff !important; }
+
+/* More breathing room between steps and services */
+.how-details { margin-top: 100px; }
+
 /* Mobile nav toggle */
 .nav-toggle-new {
   display: none;
@@ -272,11 +282,13 @@ a:hover { color: #2f6b3f; }
 }
 
 /* ── Stats strip ── */
+.stats-strip-outer {
+  background: #0c1a12;
+  padding: 0 24px 32px;
+}
 .stats-strip {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px 32px;
-  background: #0c1a12;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 12px;
@@ -720,7 +732,7 @@ a:hover { color: #2f6b3f; }
 </section>
 
 <!-- STATS STRIP -->
-<div class="stats-strip">
+<div class="stats-strip-outer"><div class="stats-strip">
   <div class="stat-card stat-card--lime">
     <div class="stat-card-num">20+</div>
     години опит
@@ -737,7 +749,7 @@ a:hover { color: #2f6b3f; }
     <div class="stat-card-title">Проследи доставка</div>
     в Maersk →
   </a>
-</div>
+</div></div>
 
 <!-- SEARCH / CATALOG FILTERS -->
 <section class="search-section" id="tarsene">
