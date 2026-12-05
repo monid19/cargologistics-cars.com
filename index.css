@@ -65,10 +65,13 @@
     color: var(--green-dark);
     padding: 0.1rem 0.4rem;
     border-radius: 4px;
-    margin-left: 0.35rem;
+    margin-left: 0.3rem;
     vertical-align: middle;
     line-height: 1.6;
+    position: relative;
+    top: -1px;
   }
+  .nav-links li { display: inline-flex; align-items: center; }
   
   .nav-cta {
     background: var(--lime) !important;
