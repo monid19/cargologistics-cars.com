@@ -54,7 +54,7 @@
 .filter-group select,
 .filter-group input {
   height: 44px;
-  padding: 0 2.2rem 0 0.9rem;
+  padding: 0 0.9rem;
   border: 1.5px solid #e0e7d8;
   border-radius: 9px;
   font-family: 'Montserrat', sans-serif;
@@ -63,9 +63,15 @@
   background: var(--off-white);
   outline: none;
   transition: border-color 0.2s;
-  appearance: auto;
 }
-.filter-group input { padding-right: 0.9rem; }
+.filter-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
 .filter-group select:focus,
 .filter-group input:focus { border-color: var(--lime); }
 .filter-group select:disabled { opacity: 0.5; cursor: not-allowed; }
