@@ -99,7 +99,7 @@
           </div>
         </div>
         <div class="filter-actions">
-          <button class="btn-filter-search" id="btn-search">🔍 Търси</button>
+          <button class="btn-filter-search" id="btn-search">Търси</button>
           <button class="btn-filter-clear" id="btn-clear">Изчисти</button>
         </div>
       </div>
@@ -204,7 +204,7 @@ function fmtMileage(km) {
 
 function specPill(icon, text) {
   if (!text) return '';
-  return `<span class="spec-pill">${icon} ${text}</span>`;
+  return `<span class="spec-pill">${text}</span>`;
 }
 
 // ── Build car card ────────────────────────────────────────────────────────────
@@ -319,7 +319,7 @@ async function doSearch(append = false) {
     console.error(e);
   } finally {
     isLoading = false;
-    document.getElementById('btn-search').textContent = '🔍 Търси';
+    document.getElementById('btn-search').textContent = 'Търси';
   }
 }
 
@@ -395,9 +395,9 @@ function openDetail(carId) {
   encarLink.style.display = car.encarUrl ? '' : 'none';
 
   document.getElementById('detail-specs-row').innerHTML = [
-    specPill('📅', car.year),
-    specPill('⛽', car.fuel),
-    specPill('🛣', fmtMileage(car.mileage_km)),
+    specPill('', car.year),
+    specPill('', car.fuel),
+    specPill('', fmtMileage(car.mileage_km)),
   ].join('');
 
   document.getElementById('detail-breakdown').innerHTML = formatBreakdown(car);
