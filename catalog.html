@@ -105,11 +105,9 @@
       </div>
 
       <!-- Results -->
-      <div class="catalog-results">
+      <div class="catalog-results" id="catalog-results" style="display:none">
         <div class="catalog-count" id="catalog-count"></div>
-        <div class="catalog-grid" id="catalog-grid">
-          <div class="catalog-loading">Зарежда се...</div>
-        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
         <div class="load-more-wrap" id="load-more-wrap" style="display:none">
           <button class="btn-load-more" id="btn-load-more">Зареди още</button>
         </div>
@@ -301,7 +299,9 @@ async function doSearch(append = false) {
   isLoading = true;
   document.getElementById('btn-search').textContent = 'Зарежда...';
 
+  const resultsEl = document.getElementById('catalog-results');
   const grid = document.getElementById('catalog-grid');
+  resultsEl.style.display = '';
   if (!append) grid.innerHTML = '<div class="catalog-loading">Зарежда се...</div>';
 
   try {
@@ -426,18 +426,20 @@ window.addEventListener('popstate', () => {
 // ── Init ──────────────────────────────────────────────────────────────────────
 (async () => {
   const id = new URLSearchParams(location.search).get('id');
-  await loadMakes();
 
-  // Default filter: Kia K5
-  if (!id) {
+  // Load makes in background to populate dropdowns, pre-select Kia K5
+  loadMakes().then(() => {
     const brandSel = document.getElementById('f-brand');
     brandSel.value = 'Kia';
     brandSel.dispatchEvent(new Event('change'));
     document.getElementById('f-model').value = 'K5';
-  }
+  });
 
-  await doSearch(false);
-  if (id && carCache[id]) openDetail(id);
+  // If opening a direct car link, search and show it
+  if (id) {
+    await doSearch(false);
+    if (carCache[id]) openDetail(id);
+  }
 })();
 </script>
 </body>
