@@ -54,7 +54,7 @@
 .filter-group select,
 .filter-group input {
   height: 44px;
-  padding: 0 0.9rem;
+  padding: 0 2.2rem 0 0.9rem;
   border: 1.5px solid #e0e7d8;
   border-radius: 9px;
   font-family: 'Montserrat', sans-serif;
@@ -63,7 +63,9 @@
   background: var(--off-white);
   outline: none;
   transition: border-color 0.2s;
+  appearance: auto;
 }
+.filter-group input { padding-right: 0.9rem; }
 .filter-group select:focus,
 .filter-group input:focus { border-color: var(--lime); }
 .filter-group select:disabled { opacity: 0.5; cursor: not-allowed; }
