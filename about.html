@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="footer.css">
 <style>
 .site-nav { background: #0c1a12; color: #fff; position: sticky; top: 0; z-index: 100; }
 .site-nav-inner { max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -312,18 +313,38 @@
 </div>
 
 <!-- FOOTER -->
-<footer>
-    <div class="footer-logo"><img src="Logo-2.png" alt="Cargo Logistics"></div>
-    <ul class="footer-links">
-      <li><a href="/" data-i18n="footer.home">Начало</a></li>
-      <li><a href="/#how" data-i18n="footer.how">Как работи</a></li>
-      <li><a href="/#services" data-i18n="footer.services">Услуги</a></li>
-      <li><a href="/calculator" data-i18n="footer.calculator">Калкулатор</a></li>
-      <li><a href="/about" data-i18n="footer.about">За нас</a></li>
-      <li><a href="/#contact" data-i18n="footer.contacts">Контакти</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 Cargo Logistics BG - Customs and Logistic Services</div>
-  </footer>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="sf-brand">
+      <span class="sf-logo">Cargo Logistics Cars</span>
+      <p class="sf-desc">Внос на автомобили от Корея и Китай директно до вас — без надценка, с пълно митническо съдействие.</p>
+      <div class="sf-contact">
+        <a href="tel:+359877888605">+359 877 888 605</a>
+        <a href="mailto:office@cargologistics-bg.com">office@cargologistics-bg.com</a>
+        <span>гр. Варна, бул. Ян. Хунияди 31, ет. 2</span>
+      </div>
+    </div>
+    <div class="sf-nav">
+      <div class="sf-col">
+        <h4>Услуги</h4>
+        <a href="/">Корея</a>
+        <a href="/china">Китай</a>
+        <a href="/catalog">Обяви</a>
+        <a href="/calculator">Калкулатор</a>
+      </div>
+      <div class="sf-col">
+        <h4>Компания</h4>
+        <a href="/about">За нас</a>
+        <a href="/faq">Помощ</a>
+        <a href="/#contact">Контакти</a>
+        <a href="https://www.facebook.com/cargologisticsbg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 Cargo Logistics BG — Митническо представителство и логистика</span>
+  </div>
+</footer>
 
 <script src="i18n.js"></script>
 <script>
