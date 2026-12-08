@@ -67,24 +67,28 @@
 
     <!-- ── CATALOG LIST VIEW ─────────────────────────────────────────── -->
     <div id="catalog-view">
-      <div class="catalog-header">
-        <div class="section-tag">Корея</div>
-        <h1>Каталог автомобили</h1>
-        <p>Намерете вашия автомобил. Всички цени са крайни до България — с митото, ДДС и транспорта.</p>
+      <div class="catalog-search-wrap">
+      <div class="catalog-search-inner">
+      <div class="section-header" style="margin-bottom: 0;">
+        <div>
+          <h1 style="margin:0;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-0.035em;font-weight:700;">Автомобили от Корея</h1>
+          <p style="margin:14px 0 0;color:#4d5751;max-width:560px;">Всички цени са крайни до България — с митото, ДДС и транспорта.</p>
+        </div>
+        <span class="section-badge">Корея · BETA</span>
       </div>
 
       <!-- Filters -->
-      <div class="catalog-filters">
-        <div class="filters-row">
-          <div class="filter-group">
+      <div class="filter-form-new">
+        <div class="filter-grid-new">
+          <div class="fg-new">
             <label>Марка</label>
             <select id="f-brand"><option value="">Всички марки</option></select>
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Модел</label>
             <select id="f-model" disabled><option value="">Изберете марка</option></select>
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Гориво</label>
             <select id="f-fuel">
               <option value="">Всички</option>
@@ -96,7 +100,7 @@
               <option value="lpg">Газ (LPG)</option>
             </select>
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Година от</label>
             <select id="f-year-from">
               <option value="">Без значение</option>
@@ -107,7 +111,7 @@
               <option value="2023">2023</option><option value="2024">2024</option>
             </select>
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Година до</label>
             <select id="f-year-to">
               <option value="">Без значение</option>
@@ -118,31 +122,34 @@
               <option value="2016">2016</option><option value="2015">2015</option>
             </select>
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Макс. цена до БГ (€)</label>
             <input type="number" id="f-price" placeholder="напр. 17000" min="0" step="500">
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Макс. пробег (км)</label>
             <input type="number" id="f-mileage" placeholder="напр. 100000" min="0" step="5000" value="150000">
           </div>
-          <div class="filter-group">
+          <div class="fg-new">
             <label>Подреждане</label>
             <select id="f-sort">
-              <option value="price_asc">Цена ↑ (най-ниска)</option>
-              <option value="price_desc">Цена ↓ (най-висока)</option>
-              <option value="mileage_asc">Пробег ↑ (най-малък)</option>
-              <option value="year_desc">Година ↓ (най-нова)</option>
+              <option value="price_asc">Цена: най-ниска</option>
+              <option value="price_desc">Цена: най-висока</option>
+              <option value="mileage_asc">Пробег: най-малък</option>
+              <option value="year_desc">Година: най-нова</option>
             </select>
           </div>
         </div>
-        <div class="filter-actions">
-          <button class="btn-filter-search" id="btn-search">Търси</button>
-          <button class="btn-filter-clear" id="btn-clear">Изчисти</button>
+        <div class="filter-actions-new">
+          <button class="btn-outline" id="btn-clear">Изчисти</button>
+          <button class="btn-dark" id="btn-search">Търси →</button>
         </div>
       </div>
+      </div><!-- /.catalog-search-inner -->
+      </div><!-- /.catalog-search-wrap -->
 
       <!-- Results -->
+      <div class="catalog-results-wrap">
       <div class="catalog-results" id="catalog-results" style="display:none">
         <div class="catalog-count" id="catalog-count"></div>
         <div class="catalog-grid" id="catalog-grid"></div>
@@ -152,10 +159,11 @@
           <button class="page-btn" id="btn-next">Напред →</button>
         </div>
       </div>
+      </div><!-- /.catalog-results-wrap -->
     </div>
 
     <!-- ── DETAIL VIEW ───────────────────────────────────────────────── -->
-    <div id="detail-view" style="display:none">
+    <div id="detail-view" style="display:none" class="catalog-results-wrap">
       <button class="detail-back" id="btn-back">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         Обратно към каталога
