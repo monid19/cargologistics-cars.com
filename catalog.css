@@ -5,6 +5,9 @@
   background: var(--off-white);
 }
 
+/* Override index.css hero h1 white color */
+.catalog-search-wrap h1 { color: #0c1a12 !important; }
+
 /* Search wrapper — matches homepage search section */
 .catalog-search-wrap {
   background: #f3f4f2;
