@@ -258,6 +258,25 @@
 
 /* Left col */
 .detail-left { display: flex; flex-direction: column; gap: 1rem; }
+
+/* Gallery thumbnails */
+.detail-gallery {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detail-gallery-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, opacity 0.15s;
+  opacity: 0.75;
+}
+.detail-gallery-thumb:hover { opacity: 1; }
+.detail-gallery-thumb.active { border-color: var(--lime); opacity: 1; }
 .detail-photo-wrap {
   position: relative;
   border-radius: 18px;

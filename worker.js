@@ -80,6 +80,7 @@ function mapCar(item, usdPerEur) {
     car_eur,
     price_eur,
     image:      item.thumbnail_url || '',
+    images:     item.images || item.image_urls || item.photos || [],
     encarUrl:   carId ? `https://fem.encar.com/cars/detail/${carId}` : '',
   };
 }
