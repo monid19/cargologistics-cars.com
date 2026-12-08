@@ -640,7 +640,7 @@
 
   /* ─── inject toggle button into nav ─── */
   function injectToggle() {
-    const navLinks = document.querySelector('.nav-links');
+    const navLinks = document.querySelector('.nav-links-new') || document.querySelector('.nav-links');
     if (!navLinks) return;
     const li = document.createElement('li');
     const btn = document.createElement('button');
