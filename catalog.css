@@ -415,6 +415,23 @@
   transition: filter 0.2s;
 }
 .detail-cta:hover { filter: brightness(1.08); }
+.btn-vin-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.85rem;
+  border: 1.5px solid #e0e7d8;
+  border-radius: 11px;
+  color: var(--green-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 1rem;
+}
+.btn-vin-check:hover { background: #f3f8ed; border-color: var(--green-brand); }
 .detail-disclaimer {
   font-size: 0.72rem;
   color: var(--gray-light);
