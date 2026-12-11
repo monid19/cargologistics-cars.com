@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Провери история на автомобил от Корея по VIN номер — собственост, щети, пробег и регистрация.">
+<title>Проверка по VIN | Cargo Logistics - Варна</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="index.css?v=2">
+<link rel="stylesheet" href="footer.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script src="i18n.js"></script>
+<style>
+/* ── Nav ── */
+.site-nav { background: #0c1a12; color: #fff; position: sticky; top: 0; z-index: 100; }
+.site-nav-inner { max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.nav-brand { text-decoration: none; display: flex; align-items: center; }
+.nav-logo-box { background: #fff; border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 14px; color: #0c1a12; white-space: nowrap; }
+.nav-links-new { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; list-style: none; margin: 0; padding: 0; }
+.nav-links-new a { color: #fff; text-decoration: none; transition: color 0.2s; }
+.nav-links-new a:hover, .nav-links-new a.active { color: #9be63c; }
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { background: none; border: none; cursor: pointer; font-family: 'Montserrat',sans-serif; font-size: 14px; font-weight: 500; color: #fff; padding: 0; display: flex; align-items: center; transition: color 0.2s; }
+.nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: #9be63c; }
+.nav-dropdown-toggle::after { content: 'BETA'; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.06em; color: #aaa; margin-left: 0.3rem; vertical-align: middle; position: relative; top: -1px; }
+.nav-dropdown-menu { display: none; position: absolute; top: calc(100% + 10px); right: 0; background: #0c1a12; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 6px; min-width: 140px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 200; }
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display: block; }
+.nav-dropdown-menu a { display: block; padding: 9px 14px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 7px; transition: background 0.15s, color 0.15s; }
+.nav-dropdown-menu a:hover { background: rgba(155,230,60,0.15); color: #9be63c; }
+.nav-phone-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; background: #fff; color: #0c1a12 !important; transition: background 0.2s; white-space: nowrap; }
+.nav-phone-btn:hover { background: #9be63c; color: #0c1a12 !important; }
+.nav-toggle-new { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle-new span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+@media (max-width: 768px) {
+  .nav-toggle-new { display: flex; }
+  .nav-links-new { display: none; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+  .nav-links-new.open { display: flex; }
+  .nav-dropdown-menu { position: static; box-shadow: none; border: none; padding: 4px 0 0 12px; background: transparent; }
+}
+
+/* ── Page layout ── */
+body { background: #f4f6f4; }
+.vin-page { font-family: 'Montserrat', sans-serif; }
+.vin-hero { background: #0c1a12; color: #fff; padding: 72px 24px 60px; text-align: center; }
+.vin-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; margin: 0 0 12px; line-height: 1.2; }
+.vin-hero p { color: rgba(255,255,255,0.7); font-size: 1rem; max-width: 540px; margin: 0 auto; }
+.vin-price-badge { display: inline-block; background: #9be63c; color: #0c1a12; font-weight: 700; font-size: 0.85rem; border-radius: 999px; padding: 4px 14px; margin-top: 16px; }
+
+/* ── Main area ── */
+.vin-main { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* ── Form card ── */
+.vin-form-card { background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
+.vin-form-card h2 { font-size: 1.3rem; font-weight: 700; color: #0c1a12; margin: 0 0 8px; }
+.vin-form-card .vin-subtitle { color: #666; font-size: 0.88rem; margin: 0 0 28px; }
+
+.vin-input-wrap { position: relative; margin-bottom: 20px; }
+.vin-input { width: 100%; box-sizing: border-box; padding: 16px 20px; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid #e0e0e0; border-radius: 12px; outline: none; transition: border-color 0.2s; color: #0c1a12; }
+.vin-input:focus { border-color: #9be63c; }
+.vin-input::placeholder { text-transform: none; font-weight: 400; letter-spacing: 0; color: #aaa; }
+
+.vin-hint { font-size: 0.78rem; color: #888; margin-top: -12px; margin-bottom: 24px; }
+
+.vin-submit-btn { width: 100%; padding: 16px; background: #0c1a12; color: #fff; border: none; border-radius: 12px; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.vin-submit-btn:hover { background: #1a3020; }
+.vin-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.vin-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; color: #888; font-size: 0.82rem; }
+.vin-price-row strong { color: #0c1a12; font-size: 1.1rem; }
+
+.vin-secure-note { text-align: center; margin-top: 14px; font-size: 0.75rem; color: #aaa; }
+.vin-secure-note svg { vertical-align: middle; margin-right: 4px; }
+
+/* ── Feature list ── */
+.vin-features { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .vin-features { grid-template-columns: 1fr; } }
+.vin-feature { background: #fff; border-radius: 14px; padding: 20px; display: flex; align-items: flex-start; gap: 14px; }
+.vin-feature-icon { font-size: 1.5rem; flex-shrink: 0; }
+.vin-feature h4 { margin: 0 0 4px; font-size: 0.88rem; font-weight: 700; color: #0c1a12; }
+.vin-feature p { margin: 0; font-size: 0.78rem; color: #777; line-height: 1.4; }
+
+/* ── States ── */
+.vin-state { display: none; }
+.vin-state.active { display: block; }
+
+/* ── Loading ── */
+.vin-loading-card { background: #fff; border-radius: 20px; padding: 60px 40px; text-align: center; box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
+.vin-spinner { width: 48px; height: 48px; border: 4px solid #e8e8e8; border-top-color: #9be63c; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vin-loading-card h3 { font-size: 1.1rem; font-weight: 700; color: #0c1a12; margin: 0 0 8px; }
+.vin-loading-card p { color: #888; font-size: 0.88rem; margin: 0; }
+.vin-dots::after { content: ''; animation: dots 1.5s steps(4, end) infinite; }
+@keyframes dots { 0%, 20% { content: ''; } 40% { content: '.'; } 60% { content: '..'; } 80%, 100% { content: '...'; } }
+
+/* ── Results ── */
+.vin-result-card { background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 32px rgba(0,0,0,0.08); margin-bottom: 20px; }
+
+.vin-verdict { border-radius: 14px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.vin-verdict.clean { background: #f0fce8; border: 1.5px solid #9be63c; }
+.vin-verdict.warning { background: #fff9ec; border: 1.5px solid #f5b800; }
+.vin-verdict.danger  { background: #fff2f2; border: 1.5px solid #e53e3e; }
+.vin-verdict-icon { font-size: 2rem; flex-shrink: 0; }
+.vin-verdict h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 800; }
+.vin-verdict.clean h3 { color: #2d6a0a; }
+.vin-verdict.warning h3 { color: #7a5c00; }
+.vin-verdict.danger h3 { color: #c0392b; }
+.vin-verdict p { margin: 0; font-size: 0.82rem; color: #666; }
+
+.vin-vehicle-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.vin-vfield { }
+.vin-vfield label { display: block; font-size: 0.72rem; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.vin-vfield span { font-size: 0.95rem; font-weight: 700; color: #0c1a12; }
+
+.vin-section-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin: 0 0 14px; }
+.vin-divider { border: none; border-top: 1px solid #f0f0f0; margin: 24px 0; }
+
+.vin-stat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+.vin-stat { background: #f7f9f7; border-radius: 10px; padding: 14px 16px; }
+.vin-stat label { display: block; font-size: 0.72rem; color: #888; font-weight: 600; margin-bottom: 4px; }
+.vin-stat span { font-size: 1rem; font-weight: 800; color: #0c1a12; }
+.vin-stat.bad span { color: #e53e3e; }
+.vin-stat.ok span { color: #2d7a0a; }
+
+.vin-mileage-list { list-style: none; margin: 0; padding: 0; }
+.vin-mileage-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f4f4f4; font-size: 0.88rem; color: #444; }
+.vin-mileage-list li:last-child { border-bottom: none; }
+.vin-mileage-list .ml-km { font-weight: 700; color: #0c1a12; }
+.vin-mileage-list .ml-date { color: #999; }
+.vin-mileage-list .ml-src { font-size: 0.72rem; background: #f0f0f0; padding: 1px 7px; border-radius: 999px; color: #666; }
+
+.vin-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin: 2px; }
+.vin-tag.red { background: #fff2f2; color: #c0392b; }
+.vin-tag.green { background: #f0fce8; color: #2d6a0a; }
+.vin-tag.grey { background: #f0f0f0; color: #555; }
+
+.vin-ownership-event { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f4f4; font-size: 0.85rem; }
+.vin-ownership-event:last-child { border-bottom: none; }
+.voe-date { color: #999; min-width: 80px; }
+.voe-kind { font-weight: 600; color: #0c1a12; }
+.voe-use { font-size: 0.75rem; background: #f0f0f0; padding: 2px 8px; border-radius: 999px; color: #666; }
+
+.vin-unavail { font-size: 0.82rem; color: #bbb; font-style: italic; }
+
+/* ── Error ── */
+.vin-error-card { background: #fff; border-radius: 20px; padding: 40px; text-align: center; box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
+.vin-error-card h3 { color: #c0392b; font-size: 1.1rem; margin: 0 0 8px; }
+.vin-error-card p { color: #666; font-size: 0.88rem; margin: 0 0 20px; }
+.vin-retry-btn { padding: 12px 28px; background: #0c1a12; color: #fff; border: none; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+</style>
+</head>
+<body class="vin-page">
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="/" class="nav-brand"><span class="nav-logo-box">Cargo Logistics</span></a>
+    <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
+    <ul class="nav-links-new">
+      <li><a href="/">Корея</a></li>
+      <li><a href="/china">Китай</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Обяви</button>
+        <div class="nav-dropdown-menu">
+          <a href="/catalog">Корея</a>
+          <a href="/china#search">Китай</a>
+        </div>
+      </li>
+      <li><a href="/calculator">Калкулатор</a></li>
+      <li><a href="/about">За нас</a></li>
+      <li><a href="/faq">Помощ</a></li>
+          <li><a href="/vin.html">VIN</a></li>
+      <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="vin-hero">
+  <h1>Провери история по VIN номер</h1>
+  <p>Пълен доклад за корейски автомобил — собственост, щети, пробег и регистрация</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="vin-main">
+
+  <!-- STATE: input form -->
+  <div id="state-form" class="vin-state active">
+    <div class="vin-form-card">
+      <h2>Въведете VIN номер</h2>
+      <p class="vin-subtitle">17-символен идентификатор на автомобила (VIN се намира на рамката или в документите)</p>
+
+      <form id="vin-form" autocomplete="off">
+        <div class="vin-input-wrap">
+          <input
+            id="vin-input"
+            class="vin-input"
+            type="text"
+            name="vin"
+            placeholder="Пример: KMHJ8..."
+            maxlength="17"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+        </div>
+        <p class="vin-hint">17 символа, само главни букви и цифри (без I, O, Q)</p>
+        <button type="submit" class="vin-submit-btn" id="vin-submit-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Провери за 10 EUR
+        </button>
+        <div class="vin-price-row">
+          <span>Еднократно плащане</span>
+          <strong>10,00 EUR</strong>
+        </div>
+      </form>
+
+      <p class="vin-secure-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Плащането се обработва сигурно чрез Stripe
+      </p>
+    </div>
+
+    <div class="vin-features">
+      <div class="vin-feature">
+        <div class="vin-feature-icon">🔍</div>
+        <div>
+          <h4>Застрахователни щети</h4>
+          <p>Брой застрахователни претенции, размер и вид на щетите</p>
+        </div>
+      </div>
+      <div class="vin-feature">
+        <div class="vin-feature-icon">📏</div>
+        <div>
+          <h4>История на пробега</h4>
+          <p>Верифициран пробег от официалните корейски регистри</p>
+        </div>
+      </div>
+      <div class="vin-feature">
+        <div class="vin-feature-icon">👤</div>
+        <div>
+          <h4>Брой собственици</h4>
+          <p>Смени на собственост, такси или рентален автомобил</p>
+        </div>
+      </div>
+      <div class="vin-feature">
+        <div class="vin-feature-icon">📋</div>
+        <div>
+          <h4>Статус на регистрацията</h4>
+          <p>Активна регистрация, ипотеки и запори върху автомобила</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATE: redirecting to Stripe -->
+  <div id="state-loading-session" class="vin-state">
+    <div class="vin-loading-card">
+      <div class="vin-spinner"></div>
+      <h3>Пренасочване към плащане<span class="vin-dots"></span></h3>
+      <p>Моля изчакайте</p>
+    </div>
+  </div>
+
+  <!-- STATE: checking payment & submitting lookup -->
+  <div id="state-checking" class="vin-state">
+    <div class="vin-loading-card">
+      <div class="vin-spinner"></div>
+      <h3>Проверяваме плащането<span class="vin-dots"></span></h3>
+      <p>Изпращаме заявка към базите данни</p>
+    </div>
+  </div>
+
+  <!-- STATE: polling for results -->
+  <div id="state-polling" class="vin-state">
+    <div class="vin-loading-card">
+      <div class="vin-spinner"></div>
+      <h3>Извличаме историята на автомобила<span class="vin-dots"></span></h3>
+      <p id="polling-status-text">Свързваме се с корейските регистри — обикновено до 30 секунди</p>
+    </div>
+  </div>
+
+  <!-- STATE: results -->
+  <div id="state-results" class="vin-state">
+    <div id="results-container"></div>
+    <div style="text-align:center; margin-top:24px;">
+      <a href="/vin.html" class="vin-retry-btn">Нова проверка</a>
+    </div>
+  </div>
+
+  <!-- STATE: error -->
+  <div id="state-error" class="vin-state">
+    <div class="vin-error-card">
+      <h3>Нещо се обърка</h3>
+      <p id="error-message">Моля опитайте отново или се свържете с нас.</p>
+      <a href="/vin.html" class="vin-retry-btn">Опитай отново</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="sf-brand">
+      <span class="sf-logo">Cargo Logistics Cars</span>
+      <p class="sf-desc">Внос на автомобили от Корея и Китай директно до вас — без надценка, с пълно митническо съдействие.</p>
+      <div class="sf-contact">
+        <a href="tel:+359877888605">+359 877 888 605</a>
+        <a href="mailto:office@cargologistics-bg.com">office@cargologistics-bg.com</a>
+        <span>гр. Варна, бул. Ян. Хунияди 31, ет. 2</span>
+      </div>
+    </div>
+    <div class="sf-nav">
+      <div class="sf-col">
+        <h4>Услуги</h4>
+        <a href="/">Корея</a>
+        <a href="/china">Китай</a>
+        <a href="/catalog">Обяви</a>
+        <a href="/calculator">Калкулатор</a>
+        <a href="/vin.html">Проверка по VIN</a>
+      </div>
+      <div class="sf-col">
+        <h4>Компания</h4>
+        <a href="/about">За нас</a>
+        <a href="/faq">Помощ</a>
+        <a href="/#contact">Контакти</a>
+        <a href="https://www.facebook.com/cargologisticsbg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 Cargo Logistics BG — Митническо представителство и логистика</span>
+  </div>
+</footer>
+
+<script>
+const WORKER = 'https://lmn-proxy.dimova-moni19.workers.dev';
+
+const FUEL_BG = {
+  gasoline: 'Бензин', diesel: 'Дизел', hybrid: 'Хибрид (бензин)',
+  hybrid_diesel: 'Хибрид (дизел)', electric: 'Електрически',
+  lpg: 'Газ (LPG)', hydrogen: 'Водород',
+};
+
+// ── State management ──────────────────────────────────────────────────────────
+function showState(id) {
+  document.querySelectorAll('.vin-state').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('state-' + id);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showError(msg) {
+  document.getElementById('error-message').textContent = msg || 'Моля опитайте отново или се свържете с нас.';
+  showState('error');
+}
+
+// ── Polling ───────────────────────────────────────────────────────────────────
+let pollAttempts = 0;
+
+async function pollResults(lookupId) {
+  showState('polling');
+  pollAttempts = 0;
+
+  const tick = async () => {
+    pollAttempts++;
+    if (pollAttempts > 72) { // 6 min
+      showError('Проверката отне твърде много — моля свържете се с нас и ние ще ви изпратим резултата.');
+      return;
+    }
+    if (pollAttempts > 1) {
+      document.getElementById('polling-status-text').textContent =
+        `Изчакваме отговор от базите данни… (${pollAttempts * 5}с)`;
+    }
+    try {
+      const r = await fetch(`${WORKER}/history/result/${encodeURIComponent(lookupId)}`);
+      const data = await r.json();
+      if (data.status === 'completed' || data.status === 'failed') {
+        renderResults(data);
+      } else {
+        setTimeout(tick, 5000);
+      }
+    } catch {
+      setTimeout(tick, 5000);
+    }
+  };
+  tick();
+}
+
+// ── Form submit ───────────────────────────────────────────────────────────────
+document.getElementById('vin-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const vinRaw = document.getElementById('vin-input').value.trim().toUpperCase().replace(/\s/g, '');
+
+  if (vinRaw.length !== 17) {
+    document.getElementById('vin-input').style.borderColor = '#e53e3e';
+    document.getElementById('vin-input').focus();
+    return;
+  }
+  document.getElementById('vin-input').style.borderColor = '';
+
+  document.getElementById('vin-submit-btn').disabled = true;
+  showState('loading-session');
+
+  try {
+    const r = await fetch(`${WORKER}/history/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vin: vinRaw }),
+    });
+    const data = await r.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      showError(data.error || 'Грешка при свързване с платежния портал.');
+    }
+  } catch {
+    showError('Не може да се свърже с сървъра. Моля проверете интернет връзката.');
+  }
+});
+
+// ── On page load: check if returning from Stripe ──────────────────────────────
+(async () => {
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+  if (!sessionId) return;
+
+  // Clean URL
+  history.replaceState({}, '', '/vin.html');
+
+  showState('checking');
+  try {
+    const r = await fetch(`${WORKER}/history/check?session_id=${encodeURIComponent(sessionId)}`);
+    const data = await r.json();
+    if (data.lookup_id) {
+      await pollResults(data.lookup_id);
+    } else if (data.error === 'payment not completed') {
+      showError('Плащането не беше завършено. Моля опитайте отново.');
+    } else {
+      showError(data.error || 'Грешка при обработка на заявката.');
+    }
+  } catch {
+    showError('Не може да се свърже с сървъра.');
+  }
+})();
+
+// ── Render results ────────────────────────────────────────────────────────────
+function fmt(n) {
+  if (n == null) return '—';
+  return Number(n).toLocaleString('bg-BG');
+}
+function fmtKrw(n) {
+  if (n == null) return '—';
+  return Number(n).toLocaleString('ko-KR') + ' ₩';
+}
+function fmtDate(s) {
+  if (!s) return '—';
+  return s.length === 7 ? s : s;
+}
+function yesNo(v, trueLabel = 'Да', falseLabel = 'Не') {
+  if (v == null) return '—';
+  return v ? trueLabel : falseLabel;
+}
+
+function renderResults(data) {
+  const v = data.vehicle || {};
+  const reg = data.registration || {};
+  const own = data.ownership || {};
+  const ins = data.insurance || {};
+  const mil = data.mileage || {};
+  const cond = data.condition || {};
+  const exp = data.export || {};
+
+  // Verdict
+  const totalLoss = cond.total_loss === true;
+  const flood = cond.flood === true;
+  const theft = cond.theft === true;
+  const hasSerious = totalLoss || flood || theft;
+  const hasAccidents = (ins.own_damage_count || 0) + (ins.other_damage_count || 0) > 0;
+  const mortgages = reg.mortgage_count || 0;
+  const seizures = reg.seizure_count || 0;
+
+  let verdictClass, verdictIcon, verdictTitle, verdictDesc;
+  if (hasSerious) {
+    verdictClass = 'danger';
+    verdictIcon = '🚨';
+    verdictTitle = 'Намерени сериозни проблеми';
+    const issues = [];
+    if (totalLoss) issues.push('тотална щета');
+    if (flood) issues.push('наводнен автомобил');
+    if (theft) issues.push('откраднат автомобил');
+    verdictDesc = 'Автомобилът има: ' + issues.join(', ') + '.';
+  } else if (hasAccidents || mortgages > 0 || seizures > 0) {
+    verdictClass = 'warning';
+    verdictIcon = '⚠️';
+    verdictTitle = 'Намерени забележки';
+    const notes = [];
+    if (hasAccidents) notes.push(`${(ins.own_damage_count || 0) + (ins.other_damage_count || 0)} застрахователни претенции`);
+    if (mortgages > 0) notes.push(`${mortgages} ипотека/и`);
+    if (seizures > 0) notes.push(`${seizures} запор/а`);
+    verdictDesc = 'Открити: ' + notes.join(', ') + '.';
+  } else {
+    verdictClass = 'clean';
+    verdictIcon = '✅';
+    verdictTitle = 'Чиста история';
+    verdictDesc = 'Не са намерени тотални щети, аварии или правни тежести.';
+  }
+
+  let html = `
+    <div class="vin-result-card">
+      <div class="vin-verdict ${verdictClass}">
+        <div class="vin-verdict-icon">${verdictIcon}</div>
+        <div>
+          <h3>${verdictTitle}</h3>
+          <p>${verdictDesc}</p>
+        </div>
+      </div>`;
+
+  // Vehicle info
+  if (v.make || v.model || v.vin) {
+    const fuelLabel = FUEL_BG[(v.fuel || '').toLowerCase()] || v.fuel || '—';
+    html += `
+      <p class="vin-section-title">Автомобил</p>
+      <div class="vin-vehicle-row">
+        <div class="vin-vfield"><label>Марка / Модел</label><span>${v.make || '—'} ${v.model || ''}</span></div>
+        <div class="vin-vfield"><label>Година</label><span>${v.year || '—'}</span></div>
+        <div class="vin-vfield"><label>Гориво</label><span>${fuelLabel}</span></div>
+        <div class="vin-vfield"><label>Цвят</label><span>${v.color || '—'}</span></div>
+        ${v.vin ? `<div class="vin-vfield"><label>VIN</label><span style="font-size:0.78rem;letter-spacing:0.04em">${v.vin}</span></div>` : ''}
+        ${v.drivetrain ? `<div class="vin-vfield"><label>Задвижване</label><span>${v.drivetrain}</span></div>` : ''}
+        ${v.displacement_cc ? `<div class="vin-vfield"><label>Обем (cc)</label><span>${fmt(v.displacement_cc)}</span></div>` : ''}
+      </div>`;
+  }
+
+  html += `</div>`; // close card
+
+  // Mileage card
+  html += `<div class="vin-result-card">
+    <p class="vin-section-title">Пробег</p>`;
+  if (mil.latest_km) {
+    html += `<div class="vin-stat-row" style="margin-bottom:16px">
+      <div class="vin-stat">
+        <label>Последен регистриран</label>
+        <span>${fmt(mil.latest_km)} км</span>
+      </div>
+      ${mil.latest_date ? `<div class="vin-stat"><label>Дата</label><span>${fmtDate(mil.latest_date)}</span></div>` : ''}
+    </div>`;
+    if (mil.history && mil.history.length > 1) {
+      html += `<p class="vin-section-title" style="margin-top:16px">История на пробега</p>
+        <ul class="vin-mileage-list">`;
+      mil.history.slice().reverse().slice(0, 8).forEach(h => {
+        html += `<li>
+          <span class="ml-km">${fmt(h.mileage_km)} км</span>
+          <span class="ml-date">${fmtDate(h.date)}</span>
+          ${h.source ? `<span class="ml-src">${h.source}</span>` : ''}
+        </li>`;
+      });
+      html += `</ul>`;
+    }
+  } else {
+    html += `<p class="vin-unavail">Данните за пробег не са налични</p>`;
+  }
+  html += `</div>`;
+
+  // Insurance card
+  html += `<div class="vin-result-card">
+    <p class="vin-section-title">Застрахователни щети</p>`;
+  if (data.insurance !== null) {
+    const ownCount = ins.own_damage_count || 0;
+    const otherCount = ins.other_damage_count || 0;
+    const tlCount = ins.total_loss_count || 0;
+    const floodCount = ins.flood_count || 0;
+    const theftCount = ins.theft_count || 0;
+    html += `<div class="vin-stat-row">
+      <div class="vin-stat ${ownCount > 0 ? 'bad' : 'ok'}">
+        <label>Щети по собственик</label>
+        <span>${ownCount}</span>
+      </div>
+      <div class="vin-stat ${otherCount > 0 ? 'bad' : 'ok'}">
+        <label>Щети към трети лица</label>
+        <span>${otherCount}</span>
+      </div>
+      <div class="vin-stat ${tlCount > 0 ? 'bad' : 'ok'}">
+        <label>Тотална щета</label>
+        <span>${tlCount > 0 ? 'ДА' : 'НЕ'}</span>
+      </div>
+      <div class="vin-stat ${floodCount > 0 ? 'bad' : 'ok'}">
+        <label>Наводнение</label>
+        <span>${floodCount > 0 ? 'ДА' : 'НЕ'}</span>
+      </div>
+    </div>`;
+    if (ins.own_damage_total_amount) {
+      html += `<p style="margin-top:14px; font-size:0.82rem; color:#666;">
+        Общо щети по собственик: <strong>${fmtKrw(ins.own_damage_total_amount)}</strong>
+        ${ins.other_damage_total_amount ? ` &nbsp;·&nbsp; Общо щети трети лица: <strong>${fmtKrw(ins.other_damage_total_amount)}</strong>` : ''}
+      </p>`;
+    }
+    if (ins.disclaimer) {
+      html += `<p style="font-size:0.72rem; color:#aaa; margin-top:10px;">${ins.disclaimer}</p>`;
+    }
+  } else {
+    html += `<p class="vin-unavail">Застрахователните данни не са налични за този автомобил</p>`;
+  }
+  html += `</div>`;
+
+  // Ownership card
+  html += `<div class="vin-result-card">
+    <p class="vin-section-title">Собственост</p>`;
+  if (data.ownership !== null) {
+    const ownerCount = own.owner_change_count != null ? own.owner_change_count + 1 : null;
+    html += `<div class="vin-stat-row" style="margin-bottom:16px">
+      ${ownerCount != null ? `<div class="vin-stat"><label>Брой собственици</label><span>${ownerCount}</span></div>` : ''}
+      ${own.rental_count > 0 ? `<div class="vin-stat bad"><label>Рентален</label><span>${own.rental_count}×</span></div>` : ''}
+      ${own.commercial_count > 0 ? `<div class="vin-stat bad"><label>Търговски</label><span>${own.commercial_count}×</span></div>` : ''}
+      ${own.government_count > 0 ? `<div class="vin-stat"><label>Правителствен</label><span>${own.government_count}×</span></div>` : ''}
+    </div>`;
+    if (own.events && own.events.length) {
+      html += `<p class="vin-section-title">Смени на собственост</p>`;
+      own.events.slice(0, 10).forEach(ev => {
+        const kindMap = { sale: 'Продажба', registration: 'Регистрация', transfer: 'Прехвърляне', deregistration: 'Дерегистрация' };
+        const useMap = { personal: 'Лично', rental: 'Рентал', commercial: 'Търговски', government: 'Правителствен' };
+        html += `<div class="vin-ownership-event">
+          <span class="voe-date">${fmtDate(ev.date)}</span>
+          <span class="voe-kind">${kindMap[ev.kind] || ev.kind}</span>
+          ${ev.use_class ? `<span class="voe-use">${useMap[ev.use_class] || ev.use_class}</span>` : ''}
+        </div>`;
+      });
+    }
+  } else {
+    html += `<p class="vin-unavail">Данните за собственост не са налични</p>`;
+  }
+  html += `</div>`;
+
+  // Registration card
+  html += `<div class="vin-result-card">
+    <p class="vin-section-title">Регистрация</p>`;
+  if (data.registration !== null) {
+    const statusMap = { registered: 'Регистриран', deregistered: 'Дерегистриран', suspended: 'Спрян' };
+    html += `<div class="vin-stat-row">
+      <div class="vin-stat ${reg.status === 'registered' ? 'ok' : 'bad'}">
+        <label>Статус</label>
+        <span>${statusMap[reg.status] || reg.status || '—'}</span>
+      </div>
+      ${reg.first_registration_date ? `<div class="vin-stat"><label>Първа регистрация</label><span>${fmtDate(reg.first_registration_date)}</span></div>` : ''}
+      <div class="vin-stat ${mortgages > 0 ? 'bad' : 'ok'}">
+        <label>Ипотеки</label>
+        <span>${mortgages}</span>
+      </div>
+      <div class="vin-stat ${seizures > 0 ? 'bad' : 'ok'}">
+        <label>Запори</label>
+        <span>${seizures}</span>
+      </div>
+    </div>`;
+  } else {
+    html += `<p class="vin-unavail">Регистрационните данни не са налични</p>`;
+  }
+  html += `</div>`;
+
+  // Export / condition card (only if has data)
+  if (data.condition !== null || data.export !== null) {
+    html += `<div class="vin-result-card">
+      <p class="vin-section-title">Допълнителна информация</p>
+      <div class="vin-stat-row">`;
+    if (data.condition !== null) {
+      html += `
+        <div class="vin-stat ${totalLoss ? 'bad' : 'ok'}"><label>Тотална щета</label><span>${yesNo(cond.total_loss, 'ДА', 'НЕ')}</span></div>
+        <div class="vin-stat ${flood ? 'bad' : 'ok'}"><label>Наводнение</label><span>${yesNo(cond.flood, 'ДА', 'НЕ')}</span></div>
+        <div class="vin-stat ${theft ? 'bad' : 'ok'}"><label>Кражба</label><span>${yesNo(cond.theft, 'ДА', 'НЕ')}</span></div>`;
+    }
+    if (data.export !== null && exp.exported != null) {
+      html += `<div class="vin-stat ${exp.exported ? 'bad' : 'ok'}"><label>Изнесен</label><span>${yesNo(exp.exported, 'ДА', 'НЕ')}</span></div>`;
+    }
+    html += `</div></div>`;
+  }
+
+  // Failed notice
+  if (data.status === 'failed') {
+    const codeMap = {
+      no_record: 'Не е намерен запис за този VIN в корейските регистри.',
+      provider_unavailable: 'Базата данни е временно недостъпна.',
+      provider_error: 'Грешка при извличане на данни.',
+    };
+    html += `<div class="vin-result-card" style="border: 1.5px solid #f5b800; background:#fff9ec;">
+      <p style="margin:0; font-size:0.88rem; color:#7a5c00;">
+        <strong>Забележка:</strong> ${codeMap[data.failure?.code] || 'Проверката не беше напълно успешна.'} Не е начислена такса.
+      </p>
+    </div>`;
+  }
+
+  document.getElementById('results-container').innerHTML = html;
+  showState('results');
+}
+
+// ── Mobile nav ────────────────────────────────────────────────────────────────
+document.querySelector('.nav-toggle-new').addEventListener('click', () => {
+  document.querySelector('.nav-links-new').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

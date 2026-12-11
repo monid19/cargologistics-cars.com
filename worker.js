@@ -1,12 +1,17 @@
 /**
  * Cloudflare Worker — LMN Auto API proxy
  * Deploy at: https://dash.cloudflare.com → Workers & Pages → Create Worker
- * Secret needed: LMN_API_KEY (Settings → Variables → Add secret)
+ * Secrets needed:
+ *   LMN_API_KEY       (Settings → Variables → Add secret)
+ *   STRIPE_SECRET_KEY (Settings → Variables → Add secret)
  *
  * Endpoints:
- *   GET /makes           → distinct brands + their models (for dropdowns)
- *   GET /search          → paginated car search
- *   GET /car/:id         → single car detail
+ *   GET  /makes                 → distinct brands + their models (for dropdowns)
+ *   GET  /search                → paginated car search
+ *   GET  /car/:id               → single car detail
+ *   POST /history/session       → create Stripe checkout session for VIN lookup
+ *   GET  /history/check         → verify payment and submit LMN history lookup
+ *   GET  /history/result/:id    → poll LMN history lookup result
  */
 
 const LMN_BASE = 'https://sandbox-api.lmnauto.com';
@@ -199,6 +204,82 @@ async function handleCar(carId, env) {
   return json({ car });
 }
 
+// ── History / VIN check handlers ─────────────────────────────────────────────
+
+const SITE_URL = 'https://cargologistics-cars.com';
+
+async function handleHistorySession(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'invalid json' }, 400); }
+
+  const vin = (body.vin || '').trim().toUpperCase().replace(/\s/g, '');
+  if (!vin) return json({ error: 'vin required' }, 400);
+
+  const params = new URLSearchParams();
+  params.set('mode', 'payment');
+  params.set('payment_method_types[]', 'card');
+  params.set('line_items[0][price_data][currency]', 'eur');
+  params.set('line_items[0][price_data][unit_amount]', '1000');
+  params.set('line_items[0][price_data][product_data][name]', 'Проверка по VIN номер');
+  params.set('line_items[0][price_data][product_data][description]', `VIN: ${vin}`);
+  params.set('line_items[0][quantity]', '1');
+  params.set('success_url', `${SITE_URL}/vin.html?session_id={CHECKOUT_SESSION_ID}`);
+  params.set('cancel_url', `${SITE_URL}/vin.html`);
+  params.set('metadata[vin]', vin);
+
+  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: params.toString(),
+  });
+  const session = await res.json();
+  if (!res.ok) return json({ error: session.error?.message || 'payment setup failed' }, 500);
+  return json({ url: session.url });
+}
+
+async function handleHistoryCheck(url, env) {
+  const sessionId = url.searchParams.get('session_id');
+  if (!sessionId) return json({ error: 'session_id required' }, 400);
+
+  // Verify Stripe payment
+  const stripeRes = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    headers: { 'Authorization': `Bearer ${env.STRIPE_SECRET_KEY}` },
+  });
+  const session = await stripeRes.json();
+  if (!stripeRes.ok) return json({ error: 'session not found' }, 404);
+  if (session.payment_status !== 'paid') return json({ error: 'payment not completed' }, 402);
+
+  const vin = session.metadata?.vin;
+  if (!vin) return json({ error: 'vin missing from session' }, 400);
+
+  // Submit LMN history lookup
+  const lmnRes = await fetch(`${LMN_BASE}/v1/history-lookups`, {
+    method: 'POST',
+    headers: {
+      'x-api-key': env.LMN_API_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ vin, tier: 'standard' }),
+  });
+  const lookup = await lmnRes.json();
+  if (!lmnRes.ok && lmnRes.status !== 202) {
+    return json({ error: lookup.message || 'lookup submission failed' }, 500);
+  }
+  return json({ lookup_id: lookup.id, status: lookup.status, vin });
+}
+
+async function handleHistoryResult(lookupId, env) {
+  const res = await fetch(`${LMN_BASE}/v1/history-lookups/${encodeURIComponent(lookupId)}`, {
+    headers: { 'x-api-key': env.LMN_API_KEY },
+  });
+  if (!res.ok) return json({ error: 'lookup not found' }, 404);
+  const data = await res.json();
+  return json(data);
+}
+
 // ── Main fetch ────────────────────────────────────────────────────────────────
 export default {
   async fetch(request, env) {
@@ -206,8 +287,8 @@ export default {
       return new Response(null, {
         headers: {
           ...CORS_HEADERS,
-          'Access-Control-Allow-Methods': 'GET, OPTIONS',
-          'Access-Control-Allow-Headers': '*',
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, *',
         },
       });
     }
@@ -220,6 +301,12 @@ export default {
 
     const carMatch = path.match(/^\/car\/(.+)$/);
     if (carMatch) return handleCar(carMatch[1], env);
+
+    if (path === '/history/session' && request.method === 'POST') return handleHistorySession(request, env);
+    if (path === '/history/check') return handleHistoryCheck(url, env);
+
+    const historyResultMatch = path.match(/^\/history\/result\/(.+)$/);
+    if (historyResultMatch) return handleHistoryResult(historyResultMatch[1], env);
 
     return json({ error: 'not found' }, 404);
   },

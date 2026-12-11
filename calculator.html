@@ -59,15 +59,29 @@
           <li><a href="/calculator" class="active">Калкулатор</a></li>
           <li><a href="/about">За нас</a></li>
           <li><a href="/faq">Помощ</a></li>
+          <li><a href="/vin.html">VIN</a></li>
           <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
         </ul>
       </div>
     </nav>
 
-    <section class="pricing-section" style="padding-top: 120px;">
-      <div class="section-tag fade-up" data-i18n="calc.tag">Калкулатор</div>
-      <h2 class="fade-up" data-i18n="calc.title">Колко ще струва вашата кола?</h2>
+    <!-- HERO -->
+    <section class="hero-new">
+      <div class="hero-new-inner">
+        <h1>Колко ще струва <span>вашата кола?</span></h1>
+        <div class="hero-new-sub">
+          <p class="hero-new-desc">Изчислете ориентировъчната крайна цена за внос на корейски автомобил до България — с транспорт, мито и ДДС.</p>
+        </div>
+        <div class="hero-slideshow" id="hero-slideshow">
+          <div class="hero-slide active" style="background-image:url('delivered7.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('delivered8.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('delivered9.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('delivered10.jpg')"></div>
+        </div>
+      </div>
+    </section>
 
+    <section class="pricing-section" style="padding-top:80px; padding-bottom:80px;">
       <div class="slider-calc-wrap fade-up" style="transition-delay:0.1s">
 
        <!-- Slider side -->
@@ -279,6 +293,18 @@ manualInput.addEventListener('input', () => {
 
 sliderUpdate(10000000);
 fetchRate();
+
+// Hero slideshow
+(function() {
+  const slides = document.querySelectorAll('#hero-slideshow .hero-slide');
+  if (!slides.length) return;
+  let cur = 0;
+  setInterval(() => {
+    slides[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+  }, 4000);
+})();
     </script>
 </body>
 </html>
