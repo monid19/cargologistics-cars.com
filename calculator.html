@@ -4,176 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Калкулатор за внос на автомобили от Южна Корея - изчислете крайната цена с мито, ДДС и транспорт.">
-<title>Калкулатор | Cargo Logistics - Варна</title>
+<title>Калкулатор Корея | Cargo Logistics - Варна</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="index.css?v=2">
 <link rel="stylesheet" href="footer.css">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <script src="i18n.js"></script>
 <style>
-.site-nav { background: #0c1a12; color: #fff; position: sticky; top: 0; z-index: 100; }
-.site-nav-inner { max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.nav-brand { text-decoration: none; display: flex; align-items: center; }
-.nav-logo-box { background: #fff; border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 14px; color: #0c1a12; white-space: nowrap; }
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background:#f3f4f2}
 
-.nav-links-new { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; list-style: none; margin: 0; padding: 0; }
-.nav-links-new a { color: #fff; text-decoration: none; transition: color 0.2s; }
-.nav-links-new a:hover, .nav-links-new a.active { color: #9be63c; }
-.nav-dropdown { position: relative; }
-.nav-dropdown-toggle { background: none; border: none; cursor: pointer; font-family: 'Montserrat',sans-serif; font-size: 14px; font-weight: 500; color: #fff; padding: 0; display: flex; align-items: center; transition: color 0.2s; }
-.nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: #9be63c; }
-.nav-dropdown-toggle::after { content: 'BETA'; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.06em; color: #aaa; margin-left: 0.3rem; vertical-align: middle; position: relative; top: -1px; }
-.nav-dropdown-menu { display: none; position: absolute; top: calc(100% + 10px); right: 0; background: #0c1a12; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 6px; min-width: 140px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 200; }
-.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display: block; }
-.nav-dropdown-menu a { display: block; padding: 9px 14px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 7px; transition: background 0.15s, color 0.15s; }
-.nav-dropdown-menu a:hover { background: rgba(155,230,60,0.15); color: #9be63c; }
-.nav-phone-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; background: #fff; color: #0c1a12 !important; transition: background 0.2s; white-space: nowrap; }
-.nav-phone-btn:hover { background: #9be63c; color: #0c1a12 !important; }
-.nav-toggle-new { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-.nav-toggle-new span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
-@media (max-width: 768px) {
-  .nav-toggle-new { display: flex; }
-  .nav-links-new { display: none; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); }
-  .nav-links-new.open { display: flex; }
-  .nav-dropdown-menu { position: static; box-shadow: none; border: none; padding: 4px 0 0 12px; background: transparent; }
+/* Nav */
+.site-nav{background:#0c1a12;color:#fff;position:sticky;top:0;z-index:100}
+.site-nav-inner{max-width:1160px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.nav-brand{text-decoration:none;display:flex;align-items:center}
+.nav-logo-box{background:#fff;border-radius:999px;padding:8px 18px;display:flex;align-items:center;font-family:"Montserrat",sans-serif;font-weight:700;font-size:14px;color:#0c1a12;white-space:nowrap}
+.nav-links-new{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:14px;font-weight:500;list-style:none;margin:0;padding:0}
+.nav-links-new a{color:#fff;text-decoration:none;transition:color .2s}
+.nav-links-new a:hover,.nav-links-new a.active{color:#9be63c}
+.nav-dropdown{position:relative}
+.nav-dropdown-toggle{background:none;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;color:#fff;padding:0;display:flex;align-items:center;transition:color .2s}
+.nav-dropdown-toggle:hover,.nav-dropdown-toggle.active{color:#9be63c}
+.nav-dropdown-toggle::after{content:'BETA';font-size:.55rem;font-weight:700;letter-spacing:.06em;color:#aaa;margin-left:.3rem;vertical-align:middle;position:relative;top:-1px}
+.nav-calc-toggle::after{content:none}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;background:#0c1a12;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:6px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:200}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:9px 14px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;border-radius:7px;transition:background .15s,color .15s}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a.active{background:rgba(155,230,60,.15);color:#9be63c}
+.nav-phone-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;background:#fff;color:#0c1a12!important;transition:background .2s;white-space:nowrap}
+.nav-phone-btn:hover{background:#9be63c}
+.nav-toggle-new{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle-new span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+@media(max-width:768px){
+  .nav-toggle-new{display:flex}
+  .nav-links-new{display:none;flex-direction:column;align-items:flex-start;gap:16px;width:100%;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .nav-links-new.open{display:flex}
+  .nav-dropdown-menu{position:static;box-shadow:none;border:none;padding:4px 0 0 12px;background:transparent}
 }
 
 /* Hero */
-.hero-new { background: #0c1a12; color: #fff; padding: 72px 24px 32px; }
-.hero-new-inner { max-width: 1160px; margin: 0 auto; }
-.hero-new h1 { margin: 0; font-size: clamp(34px, 7.4vw, 88px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; max-width: 1000px; }
-.hero-new h1 span { color: #9be63c; }
-.hero-new-sub { margin-top: 36px; }
-.hero-new-desc { margin: 0; font-size: 18px; color: #c9d3cc; max-width: 520px; }
-.hero-slideshow { margin-top: 56px; border-radius: 32px; overflow: hidden; height: 480px; position: relative; }
-.hero-slide { position: absolute; inset: 0; background: center/cover no-repeat; opacity: 0; transition: opacity 1s ease; }
-.hero-slide.active { opacity: 1; }
-@media (max-width: 768px) {
-  .hero-new { padding: 48px 20px 24px; }
-  .hero-slideshow { height: 240px; margin-top: 32px; }
+.hero-new{background:#0c1a12;color:#fff}
+.hero-new.calc-hero{padding:72px 24px 64px}
+.hero-new-inner{max-width:1160px;margin:0 auto}
+.hero-new h1{margin:0;font-size:clamp(34px,7.4vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:800;max-width:1000px}
+.hero-new h1 span{color:#9be63c}
+.calc-hero p{margin:28px 0 0;font-size:18px;color:#c9d3cc;max-width:520px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#9be63c;color:#0c1a12;transition:filter .2s;font-family:inherit;border:none;cursor:pointer}
+.btn-primary:hover{filter:brightness(1.08);color:#0c1a12}
+
+/* Calculator */
+.calc-wrap{background:#f3f4f2;padding:48px 24px 88px}
+.calc-grid{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.calc-card{flex:1 1 440px;min-width:0;background:#fff;border-radius:32px;padding:32px;box-shadow:0 12px 40px rgba(12,26,18,.08)}
+.calc-card label.calc-label{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
+.calc-price{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.calc-eur{margin:6px 0 28px;color:#4d5751;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc-badge{background:#f3f4f2;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.calc-badge.error{background:#fde8e8;color:#c0392b}
+.calc-card input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:#e6e9e4;cursor:pointer;margin:0;outline:none}
+.calc-card input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#9be63c;border:4px solid #0c1a12}
+.calc-card input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#9be63c;border:4px solid #0c1a12;border-style:solid}
+.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:#4d5751;margin:10px 0 28px}
+.calc-number{width:100%;height:52px;padding:0 14px;border:1px solid #7d877f;border-radius:14px;font:inherit;font-size:15px;outline:none;margin-top:8px}
+.calc-number:focus{border-color:#9be63c;box-shadow:0 0 0 3px rgba(155,230,60,.35)}
+.calc-extras{border:0;padding:0;margin:32px 0 0}
+.calc-extras legend{font-size:13px;font-weight:600;margin-bottom:12px;padding:0}
+.calc-opt{display:flex;align-items:center;gap:14px;background:#f3f4f2;border-radius:16px;padding:16px 20px;margin-bottom:8px;cursor:pointer;font-weight:500;font-size:15px;border:2px solid transparent;width:100%}
+.calc-opt:has(input:checked){border-color:#9be63c;background:#f1fae6}
+.calc-opt input{width:18px;height:18px;accent-color:#0c1a12;flex:none;margin:0;cursor:pointer}
+.calc-opt b{margin-left:auto;white-space:nowrap}
+.calc-result{flex:1 1 380px;min-width:0;background:#18291e;color:#fff;border-radius:32px;padding:32px;position:sticky;top:90px}
+.calc-result-label{font-size:14px;color:#c9d3cc}
+.calc-total{font-size:clamp(44px,6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:#9be63c;font-variant-numeric:tabular-nums}
+.calc-result-note{font-size:14px;color:#c9d3cc;margin-bottom:24px}
+.calc-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.calc-row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-row[hidden]{display:none}
+.calc-disclaimer{font-size:13px;color:#c9d3cc;margin:18px 0 24px}
+.calc-result .btn-primary{width:100%;justify-content:center}
+@media(max-width:768px){
+  .hero-new.calc-hero{padding:48px 20px 40px}
+  .calc-wrap{padding:24px 12px 56px}
+  .calc-card,.calc-result{flex-basis:100%;padding:24px;border-radius:24px}
+  .calc-result{position:static}
 }
 </style>
 </head>
 <body>
 
-    <!-- NAV -->
-    <nav class="site-nav">
-      <div class="site-nav-inner">
-        <a href="/" class="nav-brand"><span class="nav-logo-box">Cargo Logistics</span></a>
-        <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
-        <ul class="nav-links-new">
-          <li><a href="/">Корея</a></li>
-          <li><a href="/china">Китай</a></li>
-          <li class="nav-dropdown">
-            <button class="nav-dropdown-toggle">Обяви</button>
-            <div class="nav-dropdown-menu">
-              <a href="/catalog">Корея</a>
-              <a href="/china#search">Китай</a>
-            </div>
-          </li>
-          <li><a href="/calculator" class="active">Калкулатор</a></li>
-          <li><a href="/about">За нас</a></li>
-          <li><a href="/faq">Помощ</a></li>
-          <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
-        </ul>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="/" class="nav-brand"><span class="nav-logo-box">Cargo Logistics</span></a>
+    <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
+    <ul class="nav-links-new">
+      <li><a href="/">Корея</a></li>
+      <li><a href="/china">Китай</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Обяви</button>
+        <div class="nav-dropdown-menu">
+          <a href="/catalog">Корея</a>
+          <a href="/china#search">Китай</a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-toggle nav-calc-toggle active">Калкулатор</button>
+        <div class="nav-dropdown-menu">
+          <a href="/calculator" class="active">Корея</a>
+          <a href="/calculator-china">Китай</a>
+        </div>
+      </li>
+      <li><a href="/about">За нас</a></li>
+      <li><a href="/faq">Помощ</a></li>
+      <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero-new calc-hero">
+  <div class="hero-new-inner">
+    <h1>Колко ще струва <span>вашата кола?</span></h1>
+    <p>Изчислете ориентировъчната крайна цена за внос на корейски автомобил до България — с транспорт, мито и ДДС.</p>
+  </div>
+</header>
+
+<main class="calc-wrap">
+  <div class="calc-grid">
+
+    <div class="calc-card">
+      <label class="calc-label" for="car-slider">Цена на автомобила в Корея</label>
+      <div class="calc-price" id="scp-display">10,000,000 ₩</div>
+      <div class="calc-eur">
+        <span id="scp-eur-equiv"></span>
+        <span class="calc-badge" id="scp-rate-badge">Зарежда курс…</span>
       </div>
-    </nav>
+      <input type="range" id="car-slider" min="1000000" max="50000000" step="500000" value="10000000">
+      <div class="calc-ticks"><span>1M ₩</span><span>17M ₩</span><span>33M ₩</span><span>50M ₩</span></div>
+      <label class="calc-label" for="scp-input">Или въведете точна сума (₩):</label>
+      <input type="number" id="scp-input" class="calc-number" value="10000000" min="1000000" max="50000000" step="500000">
 
-    <!-- HERO -->
-    <section class="hero-new">
-      <div class="hero-new-inner">
-        <h1>Колко ще струва <span>вашата кола?</span></h1>
-        <div class="hero-new-sub">
-          <p class="hero-new-desc">Изчислете ориентировъчната крайна цена за внос на корейски автомобил до България — с транспорт, мито и ДДС.</p>
-        </div>
-        <div class="hero-slideshow" id="hero-slideshow">
-          <div class="hero-slide active" style="background-image:url('delivered7.jpg')"></div>
-          <div class="hero-slide" style="background-image:url('delivered8.jpg')"></div>
-          <div class="hero-slide" style="background-image:url('delivered9.jpg')"></div>
-          <div class="hero-slide" style="background-image:url('delivered10.jpg')"></div>
-        </div>
-      </div>
-    </section>
+      <fieldset class="calc-extras">
+        <legend>Включи допълнителни разходи:</legend>
+        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-gas"><span>Газова уредба</span><b>+155 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
+      </fieldset>
+    </div>
 
-    <section class="pricing-section" style="padding-top:80px; padding-bottom:80px;">
-      <div class="slider-calc-wrap fade-up" style="transition-delay:0.1s">
+    <div class="calc-result">
+      <div class="calc-result-label">Ориентировъчна крайна цена</div>
+      <div class="calc-total" id="sr-total" aria-live="polite">…</div>
+      <div class="calc-result-note">вкл. транспорт, мито и ДДС</div>
+      <div class="calc-row"><span>Цена на колата (в EUR)</span><span id="r-car">—</span></div>
+      <div class="calc-row"><span>Закупуване и натоварване</span><span>270 €</span></div>
+      <div class="calc-row"><span>Транспорт до България</span><span>~1 600 €</span></div>
+      <div class="calc-row"><span>Карго застраховка</span><span id="r-insurance">—</span></div>
+      <div class="calc-row"><span>Мито (10%)</span><span id="r-duty">—</span></div>
+      <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat">—</span></div>
+      <div class="calc-row"><span>Митнически разходи</span><span>650 €</span></div>
+      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras">—</span></div>
+      <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
+      <a href="/#contact" class="btn-primary">Получи точна оферта →</a>
+    </div>
 
-       <!-- Slider side -->
-    <div class="slider-side">
-      <div class="slider-car-price-display">
-        <span class="scp-label" data-i18n="calc.scp.label">Цена на автомобила в Корея</span>
-        <div class="scp-value-wrap">
-          <span class="scp-value" id="scp-display">10 000 000 ₩</span>
-        </div>
-        <div class="scp-eur-equiv"> <span id="scp-eur-equiv">-</span> &nbsp;<span class="scp-rate-badge" id="scp-rate-badge" data-i18n="calc.rate.loading">Зарежда курс…</span></div>
-        <div class="scp-divider"></div>
-        <br>
-        <hr style="border: none; height: 1px; background-color: #ccc; margin: 5px 0;">
-        <br>
-        <span class="scp-manual-label" data-i18n="calc.scp.manual">Или въведете точна сума (₩):</span>
-        <div class="calc-input-wrap">
-          <input type="number" id="scp-input" class="calc-input" value="10000000" min="1000000" max="50000000" step="500000">
-        </div>
-      </div>
+  </div>
+</main>
 
-      <div class="slider-track-wrap">
-        <input type="range" id="car-slider" class="car-slider" min="1000000" max="50000000" step="500000" value="10000000">
-        <div class="slider-labels">
-          <span>1M ₩</span>
-          <span>17M ₩</span>
-          <span>33M ₩</span>
-          <span>50M ₩</span>
-        </div>
-      </div>
-
-          <div class="slider-toggles">
-            <p class="slider-toggles-label" data-i18n="calc.toggles.label">Включи допълнителни разходи:</p>
-            <div class="stoggle-row">
-              <label class="stoggle">
-                <input type="checkbox" id="s-homologation">
-                <span class="stoggle-box"></span>
-                <span data-i18n="calc.homologation">Хомологация / Технотест</span>
-                <span class="stoggle-price">+306 €</span>
-              </label>
-              <label class="stoggle">
-                <input type="checkbox" id="s-gas">
-                <span class="stoggle-box"></span>
-                <span data-i18n="calc.gas">Газова уредба</span>
-                <span class="stoggle-price">+155 €</span>
-              </label>
-              <label class="stoggle">
-                <input type="checkbox" id="s-sofia">
-                <span class="stoggle-box"></span>
-                <span data-i18n="calc.sofia">Транспорт до София/Пловдив</span>
-                <span class="stoggle-price">+250 €</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Result side -->
-        <div class="slider-result">
-          <div class="sr-inner">
-            <div class="sr-label" data-i18n="calc.sr.label">Ориентировъчна крайна цена</div>
-            <div class="sr-total" id="sr-total">- €</div>
-            <div class="sr-note" data-i18n="calc.sr.note">вкл. транспорт, мито и ДДС</div>
-
-            <div class="sr-breakdown">
-              <div class="sr-row"><span data-i18n="calc.sr.car">Цена на колата (в EUR)</span><span id="sr-car">-</span></div>
-              <div class="sr-row"><span data-i18n="calc.sr.transport">Транспорт &amp; логистика</span><span>~1 450 €</span></div>
-              <div class="sr-row sr-tax"><span data-i18n="calc.sr.taxes">Мито + ДДС</span><span id="sr-taxes">-</span></div>
-              <div class="sr-row" id="sr-extras-row" style="display:none"><span data-i18n="calc.sr.extras">Допълнителни</span><span id="sr-extras">-</span></div>
-            </div>
-
-            <p class="sr-disclaimer" data-i18n="calc.sr.disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
-            <a href="/#contact" class="btn-lime" style="display:block;text-align:center;margin-top:1.2rem;" data-i18n="calc.btn.quote">Получи точна оферта →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
+<footer class="site-footer">
   <div class="site-footer-inner">
     <div class="sf-brand">
       <span class="sf-logo">Cargo Logistics Cars</span>
@@ -190,7 +185,8 @@
         <a href="/">Корея</a>
         <a href="/china">Китай</a>
         <a href="/catalog">Обяви</a>
-        <a href="/calculator">Калкулатор</a>
+        <a href="/calculator">Калкулатор Корея</a>
+        <a href="/calculator-china">Калкулатор Китай</a>
       </div>
       <div class="sf-col">
         <h4>Компания</h4>
@@ -206,119 +202,78 @@
   </div>
 </footer>
 
-    <script>
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+<script>
+const $=id=>document.getElementById(id);
+const slider=$('car-slider'), input=$('scp-input');
+let krwPerEur=null, rateFailed=false;
 
-// Mobile nav toggle
-const navToggle = document.querySelector('.nav-toggle-new');
-const navLinks = document.querySelector('.nav-links-new');
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+function fmtKrw(n){return Math.round(n).toLocaleString('ko-KR')+' ₩'}
+function fmtEur(n){return Math.round(n).toLocaleString('bg-BG')+' €'}
+
+function render(){
+  const krw=+slider.value;
+  const pct=(krw-+slider.min)/(+slider.max-+slider.min)*100;
+  slider.style.background=`linear-gradient(to right,#9be63c ${pct}%,#e6e9e4 ${pct}%)`;
+  $('scp-display').textContent=fmtKrw(krw);
+
+  if(!krwPerEur){$('sr-total').textContent='Зарежда…';return}
+
+  const carEur=krw/krwPerEur;
+  $('scp-eur-equiv').textContent='≈ '+fmtEur(carEur);
+
+  const exportCosts=270, transport=1600, port=150;
+  const insurance=Math.max(carEur*0.005,30);
+  const dutyBase=carEur+exportCosts+transport+insurance;
+  const duty=dutyBase*0.10;
+  const vatBase=dutyBase+port+duty;
+  const vat=vatBase*0.20;
+  const fixed=100+100+450; // customs+unloading+agency
+
+  let extras=0;
+  if($('s-homologation').checked) extras+=306;
+  if($('s-gas').checked) extras+=155;
+  if($('s-sofia').checked) extras+=250;
+
+  const total=carEur+exportCosts+transport+insurance+port+duty+vat+fixed+extras;
+
+  $('sr-total').textContent=fmtEur(total);
+  $('r-car').textContent=fmtEur(carEur);
+  $('r-insurance').textContent=fmtEur(insurance);
+  $('r-duty').textContent=fmtEur(duty);
+  $('r-vat').textContent=fmtEur(vat);
+  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
+  else{$('r-extras-row').setAttribute('hidden','')}
 }
 
-const FIXED_EUR = 250 + 1450 + 30 + 100 + 92 + 92 + 435;
-let krwPerEur = null;
-
-function fmtKrw(n) { return n.toLocaleString('ko-KR') + ' ₩'; }
-function fmtEur(n) { return n.toLocaleString('bg-BG', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €'; }
-
-function sliderUpdate(krwPrice) {
-  document.getElementById('scp-display').textContent = fmtKrw(krwPrice);
-  if (!krwPerEur) { document.getElementById('sr-total').textContent = window.i18n ? window.i18n.t('calc.loading') : 'Зарежда…'; return; }
-
-  const carEur = krwPrice / krwPerEur;
-  document.getElementById('scp-eur-equiv').textContent = '≈ ' + carEur.toLocaleString('bg-BG', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' EUR';
-
-  const loading = 262.5, transport = 1450, insurance = 30, port = 150, customs = 100, unloading = 100, commission = 450;
-  const taxBase = carEur + loading + transport + insurance + port;
-  const duty = taxBase * 0.10;
-  const vat = taxBase * 1.10 * 0.20;
-  const taxes = duty + vat;
-
-  let extras = 0;
-  if (document.getElementById('s-homologation').checked) extras += 306;
-  if (document.getElementById('s-gas').checked) extras += 155;
-  if (document.getElementById('s-sofia').checked) extras += 250;
-
-  const total = taxBase * 1.32 + customs + unloading + commission + extras;
-
-  document.getElementById('sr-car').textContent = fmtEur(carEur);
-  document.getElementById('sr-taxes').textContent = fmtEur(taxes);
-  document.getElementById('sr-total').textContent = fmtEur(total);
-
-  if (extras > 0) {
-    document.getElementById('sr-extras-row').style.display = '';
-    document.getElementById('sr-extras').textContent = fmtEur(extras);
-  } else {
-    document.getElementById('sr-extras-row').style.display = 'none';
+async function fetchRate(){
+  const badge=$('scp-rate-badge');
+  try{
+    const res=await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW');
+    const data=await res.json();
+    krwPerEur=data.rates.KRW;
+    badge.textContent=`1 € = ${Math.round(krwPerEur).toLocaleString('ko-KR')} ₩ · ${data.date}`;
+    badge.classList.remove('error');
+  }catch{
+    rateFailed=true;
+    krwPerEur=1430;
+    badge.textContent='Курсът е недостъпен';
+    badge.classList.add('error');
   }
-
-  const sliderEl = document.getElementById('car-slider');
-  const pct = ((krwPrice - sliderEl.min) / (sliderEl.max - sliderEl.min)) * 100;
-  sliderEl.style.background = `linear-gradient(to right, var(--lime) 0%, var(--lime) ${pct}%, #d8ecd0 ${pct}%, #d8ecd0 100%)`;
+  render();
 }
 
-async function fetchRate() {
-  const badge = document.getElementById('scp-rate-badge');
-  try {
-    const res = await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW');
-    const data = await res.json();
-    krwPerEur = data.rates.KRW;
-    const rateDisplay = Math.round(krwPerEur).toLocaleString('ko-KR');
-    badge.textContent = `1 € = ${rateDisplay} ₩  •  ${data.date}`;
-    badge.style.background = '#eef6ea';
-    sliderUpdate(parseInt(document.getElementById('car-slider').value));
-  } catch (err) {
-    badge.textContent = window.i18n ? window.i18n.t('calc.rate.error') : 'Курсът е недостъпен';
-    badge.style.background = '#fde8e8';
-    badge.style.color = '#c0392b';
-    krwPerEur = 1480;
-    sliderUpdate(parseInt(document.getElementById('car-slider').value));
-  }
-}
-
-const sliderEl = document.getElementById('car-slider');
-const manualInput = document.getElementById('scp-input');
-
-sliderEl.addEventListener('input', () => {
-  const val = parseInt(sliderEl.value);
-  manualInput.value = val;
-  sliderUpdate(val);
+slider.addEventListener('input',()=>{input.value=slider.value;render()});
+input.addEventListener('input',()=>{
+  slider.value=Math.min(Math.max(parseInt(input.value)||1000000,1000000),50000000);
+  render();
 });
+['s-homologation','s-gas','s-sofia'].forEach(id=>$(id).addEventListener('change',render));
 
-manualInput.addEventListener('input', () => {
-  let val = parseInt(manualInput.value) || 1000000;
-  val = Math.min(Math.max(val, 1000000), 50000000);
-  sliderEl.value = val;
-  sliderUpdate(val);
-});
-
-['s-homologation', 's-gas', 's-sofia'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => {
-    sliderUpdate(parseInt(sliderEl.value));
-  });
-});
-
-sliderUpdate(10000000);
+render();
 fetchRate();
 
-// Hero slideshow
-(function() {
-  const slides = document.querySelectorAll('#hero-slideshow .hero-slide');
-  if (!slides.length) return;
-  let cur = 0;
-  setInterval(() => {
-    slides[cur].classList.remove('active');
-    cur = (cur + 1) % slides.length;
-    slides[cur].classList.add('active');
-  }, 4000);
-})();
-    </script>
+const toggle=document.querySelector('.nav-toggle-new'),links=document.querySelector('.nav-links-new');
+if(toggle&&links){toggle.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')))}
+</script>
 </body>
 </html>

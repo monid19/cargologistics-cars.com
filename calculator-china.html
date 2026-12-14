@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Калкулатор за внос на автомобили от Китай - изчислете крайната цена с мито, ДДС и транспорт.">
+<title>Калкулатор Китай | Cargo Logistics - Варна</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="footer.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script src="i18n.js"></script>
+<style>
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background:#f3f4f2}
+
+/* Nav */
+.site-nav{background:#0c1a12;color:#fff;position:sticky;top:0;z-index:100}
+.site-nav-inner{max-width:1160px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.nav-brand{text-decoration:none;display:flex;align-items:center}
+.nav-logo-box{background:#fff;border-radius:999px;padding:8px 18px;display:flex;align-items:center;font-family:"Montserrat",sans-serif;font-weight:700;font-size:14px;color:#0c1a12;white-space:nowrap}
+.nav-links-new{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:14px;font-weight:500;list-style:none;margin:0;padding:0}
+.nav-links-new a{color:#fff;text-decoration:none;transition:color .2s}
+.nav-links-new a:hover,.nav-links-new a.active{color:#9be63c}
+.nav-dropdown{position:relative}
+.nav-dropdown-toggle{background:none;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;color:#fff;padding:0;display:flex;align-items:center;transition:color .2s}
+.nav-dropdown-toggle:hover,.nav-dropdown-toggle.active{color:#9be63c}
+.nav-dropdown-toggle::after{content:'BETA';font-size:.55rem;font-weight:700;letter-spacing:.06em;color:#aaa;margin-left:.3rem;vertical-align:middle;position:relative;top:-1px}
+.nav-calc-toggle::after{content:none}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;background:#0c1a12;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:6px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:200}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+.nav-dropdown-menu a{display:block;padding:9px 14px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;border-radius:7px;transition:background .15s,color .15s}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a.active{background:rgba(155,230,60,.15);color:#9be63c}
+.nav-phone-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;background:#fff;color:#0c1a12!important;transition:background .2s;white-space:nowrap}
+.nav-phone-btn:hover{background:#9be63c}
+.nav-toggle-new{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle-new span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+@media(max-width:768px){
+  .nav-toggle-new{display:flex}
+  .nav-links-new{display:none;flex-direction:column;align-items:flex-start;gap:16px;width:100%;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .nav-links-new.open{display:flex}
+  .nav-dropdown-menu{position:static;box-shadow:none;border:none;padding:4px 0 0 12px;background:transparent}
+}
+
+/* Hero */
+.hero-new{background:#0c1a12;color:#fff}
+.hero-new.calc-hero{padding:72px 24px 64px}
+.hero-new-inner{max-width:1160px;margin:0 auto}
+.hero-new h1{margin:0;font-size:clamp(34px,7.4vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:800;max-width:1000px}
+.hero-new h1 span{color:#9be63c}
+.calc-hero p{margin:28px 0 0;font-size:18px;color:#c9d3cc;max-width:520px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:#9be63c;color:#0c1a12;transition:filter .2s;font-family:inherit;border:none;cursor:pointer}
+.btn-primary:hover{filter:brightness(1.08);color:#0c1a12}
+
+/* Calculator */
+.calc-wrap{background:#f3f4f2;padding:48px 24px 88px}
+.calc-grid{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.calc-card{flex:1 1 440px;min-width:0;background:#fff;border-radius:32px;padding:32px;box-shadow:0 12px 40px rgba(12,26,18,.08)}
+.calc-card label.calc-label{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
+.calc-price{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.calc-eur{margin:6px 0 28px;color:#4d5751;font-size:14px}
+.calc-card input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:#e6e9e4;cursor:pointer;margin:0;outline:none}
+.calc-card input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#9be63c;border:4px solid #0c1a12}
+.calc-card input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#9be63c;border:4px solid #0c1a12;border-style:solid}
+.calc-ticks{display:flex;justify-content:space-between;font-size:12px;color:#4d5751;margin:10px 0 28px}
+.calc-number{width:100%;height:52px;padding:0 14px;border:1px solid #7d877f;border-radius:14px;font:inherit;font-size:15px;outline:none;margin-top:8px}
+.calc-number:focus{border-color:#9be63c;box-shadow:0 0 0 3px rgba(155,230,60,.35)}
+.calc-extras{border:0;padding:0;margin:32px 0 0}
+.calc-extras legend{font-size:13px;font-weight:600;margin-bottom:12px;padding:0}
+.calc-opt{display:flex;align-items:center;gap:14px;background:#f3f4f2;border-radius:16px;padding:16px 20px;margin-bottom:8px;cursor:pointer;font-weight:500;font-size:15px;border:2px solid transparent;width:100%}
+.calc-opt:has(input:checked){border-color:#9be63c;background:#f1fae6}
+.calc-opt input{width:18px;height:18px;accent-color:#0c1a12;flex:none;margin:0;cursor:pointer}
+.calc-opt b{margin-left:auto;white-space:nowrap}
+.calc-result{flex:1 1 380px;min-width:0;background:#18291e;color:#fff;border-radius:32px;padding:32px;position:sticky;top:90px}
+.calc-result-label{font-size:14px;color:#c9d3cc}
+.calc-total{font-size:clamp(44px,6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:#9be63c;font-variant-numeric:tabular-nums}
+.calc-result-note{font-size:14px;color:#c9d3cc;margin-bottom:24px}
+.calc-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.calc-row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-row[hidden]{display:none}
+.calc-disclaimer{font-size:13px;color:#c9d3cc;margin:18px 0 24px}
+.calc-result .btn-primary{width:100%;justify-content:center}
+@media(max-width:768px){
+  .hero-new.calc-hero{padding:48px 20px 40px}
+  .calc-wrap{padding:24px 12px 56px}
+  .calc-card,.calc-result{flex-basis:100%;padding:24px;border-radius:24px}
+  .calc-result{position:static}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="/" class="nav-brand"><span class="nav-logo-box">Cargo Logistics</span></a>
+    <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
+    <ul class="nav-links-new">
+      <li><a href="/">Корея</a></li>
+      <li><a href="/china">Китай</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Обяви</button>
+        <div class="nav-dropdown-menu">
+          <a href="/catalog">Корея</a>
+          <a href="/china#search">Китай</a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-toggle nav-calc-toggle active">Калкулатор</button>
+        <div class="nav-dropdown-menu">
+          <a href="/calculator">Корея</a>
+          <a href="/calculator-china" class="active">Китай</a>
+        </div>
+      </li>
+      <li><a href="/about">За нас</a></li>
+      <li><a href="/faq">Помощ</a></li>
+      <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero-new calc-hero">
+  <div class="hero-new-inner">
+    <h1>Внос от <span>Китай — каква е цената?</span></h1>
+    <p>Изчислете ориентировъчната крайна цена за внос на китайски автомобил до България — с транспорт, мито и ДДС.</p>
+  </div>
+</header>
+
+<main class="calc-wrap">
+  <div class="calc-grid">
+
+    <div class="calc-card">
+      <label class="calc-label" for="car-slider">Цена на автомобила</label>
+      <div class="calc-price" id="price-display">20 000 €</div>
+      <div class="calc-eur" id="price-sub">Въведете цената в евро</div>
+      <input type="range" id="car-slider" min="5000" max="100000" step="500" value="20000">
+      <div class="calc-ticks"><span>5 000 €</span><span>35 000 €</span><span>68 000 €</span><span>100 000 €</span></div>
+      <label class="calc-label" for="car-input">Или въведете точна сума (EUR):</label>
+      <input type="number" id="car-input" class="calc-number" value="20000" min="5000" max="100000" step="500">
+
+      <fieldset class="calc-extras">
+        <legend>Включи допълнителни разходи:</legend>
+        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-inspection"><span>Проверка на автомобила на място</span><b>+300 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
+      </fieldset>
+    </div>
+
+    <div class="calc-result">
+      <div class="calc-result-label">Ориентировъчна крайна цена</div>
+      <div class="calc-total" id="sr-total" aria-live="polite">…</div>
+      <div class="calc-result-note">вкл. транспорт, мито и ДДС</div>
+      <div class="calc-row"><span>Цена на автомобила</span><span id="r-car">—</span></div>
+      <div class="calc-row"><span>Експортни разходи</span><span>300 €</span></div>
+      <div class="calc-row"><span>Транспорт до България</span><span>~2 200 €</span></div>
+      <div class="calc-row"><span>Карго застраховка</span><span id="r-insurance">—</span></div>
+      <div class="calc-row"><span>Пристанищни разходи</span><span>220 €</span></div>
+      <div class="calc-row"><span>Мито (10%)</span><span id="r-duty">—</span></div>
+      <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat">—</span></div>
+      <div class="calc-row"><span>Митнически разходи</span><span>240 €</span></div>
+      <div class="calc-row"><span>Комисионна</span><span>1 000 €</span></div>
+      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras">—</span></div>
+      <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
+      <a href="/china#contact" class="btn-primary">Получи точна оферта →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="sf-brand">
+      <span class="sf-logo">Cargo Logistics Cars</span>
+      <p class="sf-desc">Внос на автомобили от Корея и Китай директно до вас — без надценка, с пълно митническо съдействие.</p>
+      <div class="sf-contact">
+        <a href="tel:+359877888605">+359 877 888 605</a>
+        <a href="mailto:office@cargologistics-bg.com">office@cargologistics-bg.com</a>
+        <span>гр. Варна, бул. Ян. Хунияди 31, ет. 2</span>
+      </div>
+    </div>
+    <div class="sf-nav">
+      <div class="sf-col">
+        <h4>Услуги</h4>
+        <a href="/">Корея</a>
+        <a href="/china">Китай</a>
+        <a href="/catalog">Обяви</a>
+        <a href="/calculator">Калкулатор Корея</a>
+        <a href="/calculator-china">Калкулатор Китай</a>
+      </div>
+      <div class="sf-col">
+        <h4>Компания</h4>
+        <a href="/about">За нас</a>
+        <a href="/faq">Помощ</a>
+        <a href="/#contact">Контакти</a>
+        <a href="https://www.facebook.com/cargologisticsbg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 Cargo Logistics BG — Митническо представителство и логистика</span>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const slider=$('car-slider'), input=$('car-input');
+
+function fmtEur(n){return Math.round(n).toLocaleString('bg-BG')+' €'}
+
+function render(){
+  const carEur=+slider.value;
+  const pct=(carEur-+slider.min)/(+slider.max-+slider.min)*100;
+  slider.style.background=`linear-gradient(to right,#9be63c ${pct}%,#e6e9e4 ${pct}%)`;
+  $('price-display').textContent=fmtEur(carEur);
+
+  const exportCosts=300, transport=2200, port=220, customs=120, unloading=120, commission=1000;
+  const insurance=Math.max(carEur*0.005,100);
+  const dutyBase=carEur+exportCosts+transport+insurance;
+  const duty=dutyBase*0.10;
+
+  let sofiaTransport=0;
+  if($('s-sofia').checked) sofiaTransport=250;
+
+  const vatBase=dutyBase+port+sofiaTransport+duty;
+  const vat=vatBase*0.20;
+
+  let extras=0;
+  if($('s-homologation').checked) extras+=306;
+  if($('s-inspection').checked) extras+=300;
+
+  const total=carEur+exportCosts+transport+insurance+port+sofiaTransport+duty+vat+customs+unloading+commission+extras;
+
+  $('sr-total').textContent=fmtEur(total);
+  $('r-car').textContent=fmtEur(carEur);
+  $('r-insurance').textContent=fmtEur(insurance);
+  $('r-duty').textContent=fmtEur(duty);
+  $('r-vat').textContent=fmtEur(vat);
+  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
+  else{$('r-extras-row').setAttribute('hidden','')}
+}
+
+slider.addEventListener('input',()=>{input.value=slider.value;render()});
+input.addEventListener('input',()=>{
+  slider.value=Math.min(Math.max(parseInt(input.value)||5000,5000),100000);
+  render();
+});
+['s-homologation','s-inspection','s-sofia'].forEach(id=>$(id).addEventListener('change',render));
+
+render();
+
+const toggle=document.querySelector('.nav-toggle-new'),links=document.querySelector('.nav-links-new');
+if(toggle&&links){toggle.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')))}
+</script>
+</body>
+</html>

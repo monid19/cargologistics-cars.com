@@ -37,6 +37,7 @@
   .nav-links-new { display: none; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); }
   .nav-links-new.open { display: flex; }
   .nav-dropdown-menu { position: static; box-shadow: none; border: none; padding: 4px 0 0 12px; background: transparent; }
+.nav-calc-toggle::after { content: none; }
 }
 </style>
 </head>
@@ -56,7 +57,7 @@
             <a href="/china#search">Китай</a>
           </div>
         </li>
-        <li><a href="/calculator">Калкулатор</a></li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle nav-calc-toggle">Калкулатор</button><div class="nav-dropdown-menu"><a href="/calculator">Корея</a><a href="/calculator-china">Китай</a></div></li>
         <li><a href="/about">За нас</a></li>
         <li><a href="/faq">Помощ</a></li>
         <li><a href="tel:+359877888605" class="nav-phone-btn">+359 877 888 605</a></li>
