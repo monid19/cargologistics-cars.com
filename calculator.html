@@ -154,12 +154,8 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <div class="calc-total" id="sr-total" aria-live="polite">…</div>
       <div class="calc-result-note">вкл. транспорт, мито и ДДС</div>
       <div class="calc-row"><span>Цена на колата (в EUR)</span><span id="r-car"></span></div>
-      <div class="calc-row"><span>Закупуване и натоварване</span><span>270 €</span></div>
-      <div class="calc-row"><span>Транспорт до България</span><span>~1 600 €</span></div>
-      <div class="calc-row"><span>Карго застраховка</span><span id="r-insurance"></span></div>
-      <div class="calc-row"><span>Мито (10%)</span><span id="r-duty"></span></div>
-      <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat"></span></div>
-      <div class="calc-row"><span>Митнически разходи</span><span>650 €</span></div>
+      <div class="calc-row"><span>Транспорт и логистика</span><span>~1 600 €</span></div>
+      <div class="calc-row"><span>Мито + ДДС</span><span id="r-taxes"></span></div>
       <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
 
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
@@ -239,9 +235,7 @@ function render(){
 
   $('sr-total').textContent=fmtEur(total);
   $('r-car').textContent=fmtEur(carEur);
-  $('r-insurance').textContent=fmtEur(insurance);
-  $('r-duty').textContent=fmtEur(duty);
-  $('r-vat').textContent=fmtEur(vat);
+  $('r-taxes').textContent=fmtEur(duty+vat);
   if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
   else{$('r-extras-row').setAttribute('hidden','')}
 }

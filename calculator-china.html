@@ -151,7 +151,7 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <div class="calc-row"><span>Цена на автомобила</span><span id="r-car"></span></div>
       <div class="calc-row"><span>Транспорт и логистика</span><span id="r-transport"></span></div>
       <div class="calc-row"><span>Мито и ДДС</span><span id="r-taxes"></span></div>
-      <div class="calc-row"><span>Такси и комисионна</span><span id="r-fees"></span></div>
+      <div class="calc-row"><span>Митнически такси</span><span id="r-fees"></span></div>
       <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
 
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
@@ -228,7 +228,7 @@ function render(){
   $('r-car').textContent=fmtEur(carEur);
   $('r-transport').textContent=fmtEur(exportCosts+transport+insurance+port+sofiaTransport);
   $('r-taxes').textContent=fmtEur(duty+vat);
-  $('r-fees').textContent=fmtEur(customs+unloading+commission);
+  $('r-fees').textContent=fmtEur(customs+unloading);
   if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
   else{$('r-extras-row').setAttribute('hidden','')}
 }
