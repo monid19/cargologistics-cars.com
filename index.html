@@ -45,7 +45,12 @@ a { color: #0c1a12; }
 a:hover { color: #2f6b3f; }
 
 /* ── Nav ── */
-.site-nav {
+/* Override old index.css nav { display:flex; height:72px; padding:0 5rem } */
+nav.site-nav {
+  display: block;
+  height: auto;
+  padding: 0;
+  box-shadow: none;
   background: #0c1a12;
   color: #fff;
   position: sticky;
