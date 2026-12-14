@@ -70,7 +70,7 @@ a:hover { color: #2f6b3f; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   font-size: 14px;
   font-weight: 500;
   list-style: none;
@@ -523,6 +523,12 @@ a:hover { color: #2f6b3f; }
 .listing-card-new-link:hover { color: #2f6b3f; }
 .listings-cta-link { margin: 24px 0 0; display: block; font-weight: 600; }
 
+/* ── Calculator CTA ── */
+.calc-cta-banner { background: #0c1a12; color: #fff; }
+.calc-cta-banner-inner { max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.calc-cta-banner h2 { margin: 0; font-size: clamp(22px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
+.calc-cta-banner p { margin: 10px 0 0; color: #c9d3cc; font-size: 16px; }
+
 /* ── How it works ── */
 .how-new {
   max-width: 1160px;
@@ -915,6 +921,17 @@ a:hover { color: #2f6b3f; }
       <div class="costs-total-new"><span>Общо около</span><span>16 428 €</span></div>
       <p class="costs-note-new">* Цената на транспорта е ориентировъчна и може да се промени.</p>
     </div>
+  </div>
+</section>
+
+<!-- CALCULATOR CTA -->
+<section class="calc-cta-banner">
+  <div class="calc-cta-banner-inner">
+    <div>
+      <h2>Изчислете цената за вашата кола</h2>
+      <p>Въведете бюджета и вижте ориентировъчната крайна цена с всички разходи.</p>
+    </div>
+    <a href="/calculator" class="btn-primary">Отвори калкулатора →</a>
   </div>
 </section>
 
