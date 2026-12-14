@@ -17,7 +17,7 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
 .site-nav{background:#0c1a12;color:#fff;position:sticky;top:0;z-index:100}
 .site-nav-inner{max-width:1160px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .nav-brand{text-decoration:none;display:flex;align-items:center}
-.nav-logo-box{background:#fff;border-radius:999px;padding:8px 18px;display:flex;align-items:center;font-family:"Montserrat",sans-serif;font-weight:700;font-size:14px;color:#0c1a12;white-space:nowrap}
+.nav-logo-img{height:38px;width:auto;display:block}
 .nav-links-new{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:14px;font-weight:500;list-style:none;margin:0;padding:0}
 .nav-links-new a{color:#fff;text-decoration:none;transition:color .2s}
 .nav-links-new a:hover,.nav-links-new a.active{color:#9be63c}
@@ -91,7 +91,7 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
 
 <nav class="site-nav">
   <div class="site-nav-inner">
-    <a href="/" class="nav-brand"><span class="nav-logo-box">Cargo Logistics</span></a>
+    <a href="/" class="nav-brand"><img src="/logo.png" alt="Cargo Logistics" class="nav-logo-img"></a>
     <button class="nav-toggle-new" aria-label="Меню"><span></span><span></span><span></span></button>
     <ul class="nav-links-new">
       <li><a href="/">Корея</a></li>
@@ -136,6 +136,12 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <label class="calc-label" for="car-input">Или въведете точна сума (EUR):</label>
       <input type="number" id="car-input" class="calc-number" value="20000" min="5000" max="100000" step="500">
 
+      <fieldset class="calc-extras">
+        <legend>Включи допълнителни разходи:</legend>
+        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-inspection"><span>Проверка на автомобила на място</span><b>+300 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
+      </fieldset>
     </div>
 
     <div class="calc-result">
@@ -143,14 +149,10 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <div class="calc-total" id="sr-total" aria-live="polite">…</div>
       <div class="calc-result-note">вкл. транспорт, мито и ДДС</div>
       <div class="calc-row"><span>Цена на автомобила</span><span id="r-car"></span></div>
-      <div class="calc-row"><span>Експортни разходи</span><span>300 €</span></div>
-      <div class="calc-row"><span>Транспорт до България</span><span>~2 200 €</span></div>
-      <div class="calc-row"><span>Карго застраховка</span><span id="r-insurance"></span></div>
-      <div class="calc-row"><span>Пристанищни разходи</span><span>220 €</span></div>
-      <div class="calc-row"><span>Мито (10%)</span><span id="r-duty"></span></div>
-      <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat"></span></div>
-      <div class="calc-row"><span>Митнически разходи</span><span>240 €</span></div>
-      <div class="calc-row"><span>Комисионна</span><span>1 000 €</span></div>
+      <div class="calc-row"><span>Транспорт и логистика</span><span id="r-transport"></span></div>
+      <div class="calc-row"><span>Мито и ДДС</span><span id="r-taxes"></span></div>
+      <div class="calc-row"><span>Такси и комисионна</span><span id="r-fees"></span></div>
+      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
 
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
       <a href="/china#contact" class="btn-primary">Получи точна оферта →</a>
@@ -210,16 +212,25 @@ function render(){
   const dutyBase=carEur+exportCosts+transport+insurance;
   const duty=dutyBase*0.10;
 
-  const vatBase=dutyBase+port+duty;
+  let sofiaTransport=0;
+  if($('s-sofia').checked) sofiaTransport=250;
+
+  const vatBase=dutyBase+port+sofiaTransport+duty;
   const vat=vatBase*0.20;
 
-  const total=carEur+exportCosts+transport+insurance+port+duty+vat+customs+unloading+commission;
+  let extras=0;
+  if($('s-homologation').checked) extras+=306;
+  if($('s-inspection').checked) extras+=300;
+
+  const total=carEur+exportCosts+transport+insurance+port+sofiaTransport+duty+vat+customs+unloading+commission+extras;
 
   $('sr-total').textContent=fmtEur(total);
   $('r-car').textContent=fmtEur(carEur);
-  $('r-insurance').textContent=fmtEur(insurance);
-  $('r-duty').textContent=fmtEur(duty);
-  $('r-vat').textContent=fmtEur(vat);
+  $('r-transport').textContent=fmtEur(exportCosts+transport+insurance+port+sofiaTransport);
+  $('r-taxes').textContent=fmtEur(duty+vat);
+  $('r-fees').textContent=fmtEur(customs+unloading+commission);
+  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
+  else{$('r-extras-row').setAttribute('hidden','')}
 }
 
 slider.addEventListener('input',()=>{input.value=slider.value;render()});
