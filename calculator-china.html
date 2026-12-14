@@ -129,17 +129,16 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
 
     <div class="calc-card">
       <label class="calc-label" for="car-slider">Цена на автомобила</label>
-      <div class="calc-price" id="price-display">20 000 €</div>
-      <div class="calc-eur" id="price-sub">Въведете цената в евро</div>
-      <input type="range" id="car-slider" min="5000" max="100000" step="500" value="20000">
-      <div class="calc-ticks"><span>5 000 €</span><span>35 000 €</span><span>68 000 €</span><span>100 000 €</span></div>
-      <label class="calc-label" for="car-input">Или въведете точна сума (EUR):</label>
-      <input type="number" id="car-input" class="calc-number" value="20000" min="5000" max="100000" step="500">
+      <div class="calc-price" id="price-display">$15 000</div>
+      <div class="calc-eur" id="price-sub">Въведете цената в щатски долари</div>
+      <input type="range" id="car-slider" min="5000" max="150000" step="500" value="15000">
+      <div class="calc-ticks"><span>$5 000</span><span>$52 000</span><span>$100 000</span><span>$150 000</span></div>
+      <label class="calc-label" for="car-input">Или въведете точна сума ($):</label>
+      <input type="number" id="car-input" class="calc-number" value="15000" min="5000" max="150000" step="500">
 
       <fieldset class="calc-extras">
         <legend>Включи допълнителни разходи:</legend>
-        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
-        <label class="calc-opt"><input type="checkbox" id="s-inspection"><span>Проверка на автомобила на място</span><b>+300 €</b></label>
+        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+800 €</b></label>
         <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
       </fieldset>
     </div>
@@ -147,12 +146,12 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
     <div class="calc-result">
       <div class="calc-result-label">Ориентировъчна крайна цена</div>
       <div class="calc-total" id="sr-total" aria-live="polite">…</div>
-      <div class="calc-result-note">вкл. транспорт, мито и ДДС</div>
+      <div class="calc-result-note">вкл. транспорт, мито и ДДС (в USD)</div>
       <div class="calc-row"><span>Цена на автомобила</span><span id="r-car"></span></div>
       <div class="calc-row"><span>Транспорт и логистика</span><span id="r-transport"></span></div>
       <div class="calc-row"><span>Мито и ДДС</span><span id="r-taxes"></span></div>
       <div class="calc-row"><span>Митнически такси</span><span id="r-fees"></span></div>
-      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
+      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни (EUR)</span><span id="r-extras"></span></div>
 
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
       <a href="/china#contact" class="btn-primary">Получи точна оферта →</a>
@@ -199,46 +198,47 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
 const $=id=>document.getElementById(id);
 const slider=$('car-slider'), input=$('car-input');
 
+function fmtUsd(n){return '$'+Math.round(n).toLocaleString('bg-BG')}
 function fmtEur(n){return Math.round(n).toLocaleString('bg-BG')+' €'}
 
 function render(){
-  const carEur=+slider.value;
-  const pct=(carEur-+slider.min)/(+slider.max-+slider.min)*100;
+  const car=+slider.value;
+  const pct=(car-+slider.min)/(+slider.max-+slider.min)*100;
   slider.style.background=`linear-gradient(to right,#9be63c ${pct}%,#e6e9e4 ${pct}%)`;
-  $('price-display').textContent=fmtEur(carEur);
+  $('price-display').textContent=fmtUsd(car);
 
-  const exportCosts=300, transport=2200, port=220, customs=120, unloading=120, commission=1000;
-  const insurance=Math.max(carEur*0.005,100);
-  const dutyBase=carEur+exportCosts+transport+insurance;
+  const exportCosts=300, transport=2300, port=220, customs=120, unloading=120;
+  const insurance=Math.max(car*0.005,100);
+  const dutyBase=car+exportCosts+transport+insurance;
   const duty=dutyBase*0.10;
 
   let sofiaTransport=0;
-  if($('s-sofia').checked) sofiaTransport=250;
+  if($('s-sofia').checked) sofiaTransport=250; // EUR, shown separately
 
-  const vatBase=dutyBase+port+sofiaTransport+duty;
+  const vatBase=dutyBase+port+duty;
   const vat=vatBase*0.20;
 
-  let extras=0;
-  if($('s-homologation').checked) extras+=306;
-  if($('s-inspection').checked) extras+=300;
+  let extrasEur=0;
+  if($('s-homologation').checked) extrasEur+=800;
+  extrasEur+=sofiaTransport;
 
-  const total=carEur+exportCosts+transport+insurance+port+sofiaTransport+duty+vat+customs+unloading+commission+extras;
+  const total=car+exportCosts+transport+insurance+port+duty+vat+customs+unloading;
 
-  $('sr-total').textContent=fmtEur(total);
-  $('r-car').textContent=fmtEur(carEur);
-  $('r-transport').textContent=fmtEur(exportCosts+transport+insurance+port+sofiaTransport);
-  $('r-taxes').textContent=fmtEur(duty+vat);
-  $('r-fees').textContent=fmtEur(customs+unloading);
-  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
+  $('sr-total').textContent=fmtUsd(total);
+  $('r-car').textContent=fmtUsd(car);
+  $('r-transport').textContent=fmtUsd(exportCosts+transport+insurance+port);
+  $('r-taxes').textContent=fmtUsd(duty+vat);
+  $('r-fees').textContent=fmtUsd(customs+unloading);
+  if(extrasEur>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extrasEur)}
   else{$('r-extras-row').setAttribute('hidden','')}
 }
 
 slider.addEventListener('input',()=>{input.value=slider.value;render()});
 input.addEventListener('input',()=>{
-  slider.value=Math.min(Math.max(parseInt(input.value)||5000,5000),100000);
+  slider.value=Math.min(Math.max(parseInt(input.value)||5000,5000),150000);
   render();
 });
-['s-homologation','s-inspection','s-sofia'].forEach(id=>$(id).addEventListener('change',render));
+['s-homologation','s-sofia'].forEach(id=>$(id).addEventListener('change',render));
 
 render();
 
