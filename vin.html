@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Провери история на автомобил от Корея по VIN номер — собственост, щети, пробег и регистрация.">
+<meta name="description" content="Провери история на автомобил от Корея по VIN номер. Собственост, щети, пробег и регистрация.">
 <title>Проверка по VIN | Cargo Logistics - Варна</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="index.css?v=2">
@@ -177,7 +177,7 @@ body { background: #f4f6f4; }
 <!-- HERO -->
 <section class="vin-hero">
   <h1>Провери история по VIN номер</h1>
-  <p>Пълен доклад за корейски автомобил — собственост, щети, пробег и регистрация</p>
+  <p>Пълен доклад за корейски автомобил. Собственост, щети, пробег и регистрация</p>
 </section>
 
 <!-- MAIN CONTENT -->
@@ -275,7 +275,7 @@ body { background: #f4f6f4; }
     <div class="vin-loading-card">
       <div class="vin-spinner"></div>
       <h3>Извличаме историята на автомобила<span class="vin-dots"></span></h3>
-      <p id="polling-status-text">Свързваме се с корейските регистри — обикновено до 30 секунди</p>
+      <p id="polling-status-text">Свързваме се с корейските регистри, обикновено до 30 секунди</p>
     </div>
   </div>
 
@@ -303,7 +303,7 @@ body { background: #f4f6f4; }
   <div class="site-footer-inner">
     <div class="sf-brand">
       <span class="sf-logo">Cargo Logistics Cars</span>
-      <p class="sf-desc">Внос на автомобили от Корея и Китай директно до вас — без надценка, с пълно митническо съдействие.</p>
+      <p class="sf-desc">Внос на автомобили от Корея и Китай директно до вас, без надценка, с пълно митническо съдействие.</p>
       <div class="sf-contact">
         <a href="tel:+359877888605">+359 877 888 605</a>
         <a href="mailto:office@cargologistics-bg.com">office@cargologistics-bg.com</a>
@@ -329,7 +329,7 @@ body { background: #f4f6f4; }
     </div>
   </div>
   <div class="sf-bottom">
-    <span>© 2026 Cargo Logistics BG — Митническо представителство и логистика</span>
+    <span>© 2026 Cargo Logistics BG. Митническо представителство и логистика</span>
   </div>
 </footer>
 
@@ -365,7 +365,7 @@ async function pollResults(lookupId) {
   const tick = async () => {
     pollAttempts++;
     if (pollAttempts > 72) { // 6 min
-      showError('Проверката отне твърде много — моля свържете се с нас и ние ще ви изпратим резултата.');
+      showError('Проверката отне твърде много. Свържете се с нас и ще ви изпратим резултата.');
       return;
     }
     if (pollAttempts > 1) {
@@ -446,19 +446,19 @@ document.getElementById('vin-form').addEventListener('submit', async (e) => {
 
 // ── Render results ────────────────────────────────────────────────────────────
 function fmt(n) {
-  if (n == null) return '—';
+  if (n == null) return '';
   return Number(n).toLocaleString('bg-BG');
 }
 function fmtKrw(n) {
-  if (n == null) return '—';
+  if (n == null) return '';
   return Number(n).toLocaleString('ko-KR') + ' ₩';
 }
 function fmtDate(s) {
-  if (!s) return '—';
+  if (!s) return '';
   return s.length === 7 ? s : s;
 }
 function yesNo(v, trueLabel = 'Да', falseLabel = 'Не') {
-  if (v == null) return '—';
+  if (v == null) return '';
   return v ? trueLabel : falseLabel;
 }
 
@@ -518,14 +518,14 @@ function renderResults(data) {
 
   // Vehicle info
   if (v.make || v.model || v.vin) {
-    const fuelLabel = FUEL_BG[(v.fuel || '').toLowerCase()] || v.fuel || '—';
+    const fuelLabel = FUEL_BG[(v.fuel || '').toLowerCase()] || v.fuel || '';
     html += `
       <p class="vin-section-title">Автомобил</p>
       <div class="vin-vehicle-row">
-        <div class="vin-vfield"><label>Марка / Модел</label><span>${v.make || '—'} ${v.model || ''}</span></div>
-        <div class="vin-vfield"><label>Година</label><span>${v.year || '—'}</span></div>
+        <div class="vin-vfield"><label>Марка / Модел</label><span>${v.make || ''} ${v.model || ''}</span></div>
+        <div class="vin-vfield"><label>Година</label><span>${v.year || ''}</span></div>
         <div class="vin-vfield"><label>Гориво</label><span>${fuelLabel}</span></div>
-        <div class="vin-vfield"><label>Цвят</label><span>${v.color || '—'}</span></div>
+        <div class="vin-vfield"><label>Цвят</label><span>${v.color || ''}</span></div>
         ${v.vin ? `<div class="vin-vfield"><label>VIN</label><span style="font-size:0.78rem;letter-spacing:0.04em">${v.vin}</span></div>` : ''}
         ${v.drivetrain ? `<div class="vin-vfield"><label>Задвижване</label><span>${v.drivetrain}</span></div>` : ''}
         ${v.displacement_cc ? `<div class="vin-vfield"><label>Обем (cc)</label><span>${fmt(v.displacement_cc)}</span></div>` : ''}
@@ -639,7 +639,7 @@ function renderResults(data) {
     html += `<div class="vin-stat-row">
       <div class="vin-stat ${reg.status === 'registered' ? 'ok' : 'bad'}">
         <label>Статус</label>
-        <span>${statusMap[reg.status] || reg.status || '—'}</span>
+        <span>${statusMap[reg.status] || reg.status || ''}</span>
       </div>
       ${reg.first_registration_date ? `<div class="vin-stat"><label>Първа регистрация</label><span>${fmtDate(reg.first_registration_date)}</span></div>` : ''}
       <div class="vin-stat ${mortgages > 0 ? 'bad' : 'ok'}">
