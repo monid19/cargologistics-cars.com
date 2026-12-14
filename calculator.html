@@ -141,12 +141,6 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <label class="calc-label" for="scp-input">Или въведете точна сума (₩):</label>
       <input type="number" id="scp-input" class="calc-number" value="10000000" min="1000000" max="50000000" step="500000">
 
-      <fieldset class="calc-extras">
-        <legend>Включи допълнителни разходи:</legend>
-        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
-        <label class="calc-opt"><input type="checkbox" id="s-gas"><span>Газова уредба</span><b>+155 €</b></label>
-        <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
-      </fieldset>
     </div>
 
     <div class="calc-result">
@@ -160,7 +154,7 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <div class="calc-row"><span>Мито (10%)</span><span id="r-duty"></span></div>
       <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat"></span></div>
       <div class="calc-row"><span>Митнически разходи</span><span>650 €</span></div>
-      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
+
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
       <a href="/#contact" class="btn-primary">Получи точна оферта →</a>
     </div>
@@ -229,20 +223,13 @@ function render(){
   const vat=vatBase*0.20;
   const fixed=100+100+450; // customs+unloading+agency
 
-  let extras=0;
-  if($('s-homologation').checked) extras+=306;
-  if($('s-gas').checked) extras+=155;
-  if($('s-sofia').checked) extras+=250;
-
-  const total=carEur+exportCosts+transport+insurance+port+duty+vat+fixed+extras;
+  const total=carEur+exportCosts+transport+insurance+port+duty+vat+fixed;
 
   $('sr-total').textContent=fmtEur(total);
   $('r-car').textContent=fmtEur(carEur);
   $('r-insurance').textContent=fmtEur(insurance);
   $('r-duty').textContent=fmtEur(duty);
   $('r-vat').textContent=fmtEur(vat);
-  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
-  else{$('r-extras-row').setAttribute('hidden','')}
 }
 
 async function fetchRate(){

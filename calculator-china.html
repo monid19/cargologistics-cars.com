@@ -136,12 +136,6 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <label class="calc-label" for="car-input">Или въведете точна сума (EUR):</label>
       <input type="number" id="car-input" class="calc-number" value="20000" min="5000" max="100000" step="500">
 
-      <fieldset class="calc-extras">
-        <legend>Включи допълнителни разходи:</legend>
-        <label class="calc-opt"><input type="checkbox" id="s-homologation"><span>Хомологация / Технотест</span><b>+306 €</b></label>
-        <label class="calc-opt"><input type="checkbox" id="s-inspection"><span>Проверка на автомобила на място</span><b>+300 €</b></label>
-        <label class="calc-opt"><input type="checkbox" id="s-sofia"><span>Транспорт до София/Пловдив</span><b>+250 €</b></label>
-      </fieldset>
     </div>
 
     <div class="calc-result">
@@ -157,7 +151,7 @@ body{font-family:Montserrat,sans-serif;line-height:1.65;color:#3d3d3d;background
       <div class="calc-row"><span>ДДС (20%)</span><span id="r-vat"></span></div>
       <div class="calc-row"><span>Митнически разходи</span><span>240 €</span></div>
       <div class="calc-row"><span>Комисионна</span><span>1 000 €</span></div>
-      <div class="calc-row" id="r-extras-row" hidden><span>Допълнителни</span><span id="r-extras"></span></div>
+
       <p class="calc-disclaimer">* Ориентировъчна стойност. Точната цена зависи от конкретния автомобил.</p>
       <a href="/china#contact" class="btn-primary">Получи точна оферта →</a>
     </div>
@@ -216,25 +210,16 @@ function render(){
   const dutyBase=carEur+exportCosts+transport+insurance;
   const duty=dutyBase*0.10;
 
-  let sofiaTransport=0;
-  if($('s-sofia').checked) sofiaTransport=250;
-
-  const vatBase=dutyBase+port+sofiaTransport+duty;
+  const vatBase=dutyBase+port+duty;
   const vat=vatBase*0.20;
 
-  let extras=0;
-  if($('s-homologation').checked) extras+=306;
-  if($('s-inspection').checked) extras+=300;
-
-  const total=carEur+exportCosts+transport+insurance+port+sofiaTransport+duty+vat+customs+unloading+commission+extras;
+  const total=carEur+exportCosts+transport+insurance+port+duty+vat+customs+unloading+commission;
 
   $('sr-total').textContent=fmtEur(total);
   $('r-car').textContent=fmtEur(carEur);
   $('r-insurance').textContent=fmtEur(insurance);
   $('r-duty').textContent=fmtEur(duty);
   $('r-vat').textContent=fmtEur(vat);
-  if(extras>0){$('r-extras-row').removeAttribute('hidden');$('r-extras').textContent=fmtEur(extras)}
-  else{$('r-extras-row').setAttribute('hidden','')}
 }
 
 slider.addEventListener('input',()=>{input.value=slider.value;render()});
